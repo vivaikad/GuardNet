@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   GuardNet – Wi-Fi Monitoring  |  v1.3.0  |  powered by IdeA1
+   GuardNet – Wi-Fi Monitoring  |  v1.4.0  |  powered by IdeA1
    ========================================================= */
 :root{
   --font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -360,6 +360,21 @@ code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
 .text-btn{font-size:13px;color:var(--muted);font-weight:500;padding:8px;margin-top:6px;width:100%;text-align:center}
 .text-btn:hover{color:var(--danger)}
 
+/* Router profile & QR & Detail sheet helpers */
+.router-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);margin-bottom:10px}
+.qr-wrap{margin-top:14px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px}
+.qr-wrap svg{border-radius:10px;box-shadow:0 4px 14px rgba(15,27,45,.08)}
+.qr-cap{font-size:12px;color:var(--muted);text-align:center;line-height:1.45}
+.qr-raw{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);background:var(--surface-2);padding:4px 8px;border-radius:8px;word-break:break-all;max-width:100%}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 14px}
+.detail-box{background:var(--surface-2);border-radius:14px;padding:10px 12px}
+.detail-box small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.detail-box b{display:block;font-size:13.5px;font-weight:600;word-break:break-word}
+.detail-box.full{grid-column:1 / -1}
+.octet-copy-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.octet-chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.octet-chip:active{background:var(--primary-soft);color:var(--primary)}
+
 /* Empty */
 .empty{text-align:center;padding:32px 20px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow)}
 .empty .e-ic{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;font-size:36px}
@@ -380,9 +395,9 @@ code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
 .mode-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;margin-top:6px}
 .fld{display:block;margin-bottom:14px}
 .fld>span{display:block;font-size:13px;font-weight:600;margin:0 0 6px 2px}
-.fld input,.fld textarea{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);padding:0 14px;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld input,.fld textarea,.fld select{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);padding:0 14px;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .fld textarea{height:80px;padding:12px 14px;resize:vertical}
-.fld input:focus,.fld textarea:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 4px var(--primary-soft)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 4px var(--primary-soft)}
 .fld input.invalid{border-color:var(--danger)}
 .fld .hint{display:block;font-size:12px;color:var(--muted);margin:6px 2px 0}
 .err{display:block;font-size:12.5px;color:var(--danger);margin:-8px 2px 12px;min-height:0}
@@ -641,12 +656,148 @@ body.no-nav #toasts{bottom:calc(24px + var(--safe-b))}
 const SUPABASE_URL = "https://zlkgmaqfgsyzqzqljmlt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LXdRXJUUo5wNwXxgcWWEeQ_A91a5tEH";
 
-const APP_VERSION = "1.3.1";
+const APP_VERSION = "1.4.0";
 const HAS_SB = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 let sb = null;
 
-const DEFAULT_SETTINGS = { wifiName: "", routerIp: "192.168.1.1", homeName: "WiFi Guard Home", pwChangedAt: null };
+const ROUTER_PROFILES = {
+  zte: {
+    id: "zte",
+    label: "ZTE (F609, F670L)",
+    defaultIp: "192.168.1.1",
+    blockMenu: "Local Network → WLAN → WLAN Advanced → Access Control List",
+    blockSteps: [
+      "Ketuk <b>Buka Router</b>, login, lalu buka <b>Local Network → WLAN → WLAN Advanced → Access Control List</b>.",
+      "Pada <b>Access Control-Mode</b>, ubah <b>SSID1</b> dan <b>SSID5</b> menjadi <b>Black List</b>, lalu <b>Apply</b>.",
+      "Pada <b>Access Control-Rule</b>, ketuk <b>Create New Item</b>. Isi <b>Name</b>: <code class=\"k\">{NAME24}</code>, <b>SSID</b>: SSID1, dan <b>MAC Address</b> sesuai kotak di atas, lalu <b>Apply</b>.",
+      "Buat aturan kedua untuk 5GHz: <b>Name</b>: <code class=\"k\">{NAME5G}</code> (berbeda dari aturan pertama, maks. 10 karakter), <b>SSID</b>: SSID5, MAC yang sama, lalu <b>Apply</b>."
+    ],
+    unblockSteps: [
+      "Buka <b>Local Network → WLAN → WLAN Advanced → Access Control List</b>.",
+      "Pada <b>Access Control-Rule</b>, cari aturan <code class=\"k\">{NAME24}</code> dan <code class=\"k\">{NAME5G}</code> (atau yang ber-MAC di atas).",
+      "Ketuk ikon <b>tempat sampah</b>, lalu <b>Apply</b> untuk SSID1 dan SSID5.",
+      "Jika sudah tidak ada perangkat diblokir, Anda bisa mengembalikan <b>Access Control-Mode</b> ke <b>No Filter</b>."
+    ],
+    pwMenu: "Local Network → WLAN → WLAN Basic → WLAN SSID Configuration",
+    pwSteps: [
+      "Ketuk <b>Buka Router</b>, lalu buka <b>Local Network → WLAN → WLAN Basic → WLAN SSID Configuration</b>.",
+      "Pilih <b>SSID1 (2.4GHz)</b>, isi <b>WPA Passphrase</b> dengan password baru, lalu <b>Apply</b>.",
+      "Ulangi langkah yang sama untuk <b>SSID5 (5GHz)</b> menggunakan password yang sama.",
+      "Sambungkan ulang perangkat keluarga dengan password baru, lalu <b>impor ulang</b> di GuardNet."
+    ]
+  },
+  huawei: {
+    id: "huawei",
+    label: "Huawei (HG8245H, HG8145V5)",
+    defaultIp: "192.168.100.1",
+    blockMenu: "Security → WLAN MAC Filter Configuration → Blacklist",
+    blockSteps: [
+      "Ketuk <b>Buka Router</b>, login, lalu buka <b>Security → WLAN MAC Filter Configuration</b>.",
+      "Pilih mode filter <b>Blacklist</b> dan aktifkan filter MAC pada SSID utama (2.4GHz &amp; 5GHz), lalu <b>Apply</b>.",
+      "Tambahkan <b>MAC Address</b> target (<code class=\"k\">{MAC}</code>) ke daftar <b>Blacklist</b> dan simpan perubahan."
+    ],
+    unblockSteps: [
+      "Buka <b>Security → WLAN MAC Filter Configuration</b> di halaman admin Huawei.",
+      "Temukan entri MAC <code class=\"k\">{MAC}</code> pada daftar <b>Blacklist</b>.",
+      "Hapus centang / hapus entri tersebut, lalu klik <b>Apply</b> agar perangkat bisa tersambung kembali."
+    ],
+    pwMenu: "WLAN → 2.4G / 5G Basic Network Settings → WPA PreSharedKey",
+    pwSteps: [
+      "Ketuk <b>Buka Router</b>, lalu masuk ke menu <b>WLAN → 2.4G Basic Network Settings</b>.",
+      "Ubah kolom <b>WPA PreSharedKey</b> dengan password baru lalu klik <b>Apply</b>.",
+      "Ulangi untuk <b>5G Basic Network Settings</b> agar kedua pita memakai password baru.",
+      "Sambungkan ulang perangkat keluarga dan lakukan <b>impor ulang</b> di GuardNet."
+    ]
+  },
+  fiberhome: {
+    id: "fiberhome",
+    label: "FiberHome (AN5506, HG6145D2)",
+    defaultIp: "192.168.1.1",
+    blockMenu: "Network → Security / Wireless → MAC Filtering → Blacklist",
+    blockSteps: [
+      "Ketuk <b>Buka Router</b>, login, lalu buka <b>Network → Security</b> atau <b>Wireless → MAC Filtering</b>.",
+      "Atur mode menjadi <b>Blacklist</b> / <b>Deny</b> dan aktifkan fitur filter MAC.",
+      "Masukkan <b>MAC Address</b> <code class=\"k\">{MAC}</code> (atau tiap oktetnya), beri label <code class=\"k\">{NAME24}</code>, lalu simpan."
+    ],
+    unblockSteps: [
+      "Buka <b>Network → Security / Wireless → MAC Filtering</b> di halaman FiberHome.",
+      "Cari aturan atau MAC <code class=\"k\">{MAC}</code> pada daftar <b>Blacklist</b>.",
+      "Hapus aturan tersebut dan klik <b>Apply / Save</b>."
+    ],
+    pwMenu: "Network → Wireless (2.4G / 5G) → Security → Pass Phrase",
+    pwSteps: [
+      "Ketuk <b>Buka Router</b>, lalu buka <b>Network → Wireless → Security</b> (untuk 2.4G dan 5G).",
+      "Perbarui kolom <b>Pass Phrase</b> / <b>Pre-Shared Key</b> dengan password baru.",
+      "Simpan konfigurasi, sambungkan ulang perangkat keluarga, lalu <b>impor ulang</b> di GuardNet."
+    ]
+  },
+  tplink: {
+    id: "tplink",
+    label: "TP-Link (Archer, WR Series)",
+    defaultIp: "192.168.0.1",
+    blockMenu: "Wireless → Wireless MAC Filtering → Deny the stations specified",
+    blockSteps: [
+      "Ketuk <b>Buka Router</b>, login, lalu buka <b>Wireless → Wireless MAC Filtering</b> (atau <b>Advanced → Network → Wireless → MAC Filtering</b>).",
+      "Klik <b>Enable</b>, lalu pilih opsi <b>Deny the stations specified by any of the enabled entries below to access the wireless network</b>.",
+      "Klik <b>Add New...</b>, isi <b>MAC Address</b> <code class=\"k\">{MAC}</code>, deskripsi <code class=\"k\">{NAME24}</code>, status <b>Enabled</b>, lalu <b>Save</b>."
+    ],
+    unblockSteps: [
+      "Buka <b>Wireless → Wireless MAC Filtering</b> di panel admin TP-Link.",
+      "Cari MAC <code class=\"k\">{MAC}</code> pada daftar aturan.",
+      "Klik <b>Delete</b> (atau <b>Disable</b>) pada entri tersebut lalu simpan."
+    ],
+    pwMenu: "Wireless → Wireless Security → Wireless Password",
+    pwSteps: [
+      "Ketuk <b>Buka Router</b>, lalu buka <b>Wireless → Wireless Security</b> (atau <b>Wireless → Wireless Settings</b>).",
+      "Ganti kolom <b>Wireless Password</b> / <b>PSK Password</b> dengan password baru.",
+      "Klik <b>Save</b>, sambungkan ulang perangkat keluarga, lalu <b>impor ulang</b> di GuardNet."
+    ]
+  },
+  general: {
+    id: "general",
+    label: "Umum / Merk Lain",
+    defaultIp: "192.168.1.1",
+    blockMenu: "Wireless / Security → MAC Filtering / Access Control → Blacklist / Deny",
+    blockSteps: [
+      "Ketuk <b>Buka Router</b>, login, lalu buka menu <b>Wireless / Security → MAC Filtering / Access Control</b>.",
+      "Aktifkan filter MAC dan pilih mode <b>Blacklist</b> / <b>Deny</b> (jangan pilih White List).",
+      "Tambahkan <b>MAC Address</b> <code class=\"k\">{MAC}</code> ke daftar blokir lalu simpan."
+    ],
+    unblockSteps: [
+      "Buka menu <b>MAC Filtering / Access Control</b> di admin router Anda.",
+      "Hapus MAC <code class=\"k\">{MAC}</code> dari daftar <b>Blacklist / Deny</b>.",
+      "Simpan perubahan dan pastikan perangkat sudah bisa tersambung kembali."
+    ],
+    pwMenu: "Wireless / Wi-Fi Settings → Security / Password",
+    pwSteps: [
+      "Ketuk <b>Buka Router</b>, lalu buka pengaturan <b>Wi-Fi / Wireless Security</b>.",
+      "Ubah password WiFi (2.4GHz &amp; 5GHz) dengan password baru, lalu simpan.",
+      "Sambungkan ulang perangkat keluarga dan lakukan <b>impor ulang</b> di GuardNet."
+    ]
+  }
+};
+
+function detectRouterBrandByIp(ip) {
+  const v = String(ip || "").trim();
+  if (v === "192.168.100.1") return "huawei";
+  if (v === "192.168.0.1") return "tplink";
+  return "general";
+}
+
+function getRouterProfile(brandId, routerIp) {
+  if (brandId && ROUTER_PROFILES[brandId]) return ROUTER_PROFILES[brandId];
+  const det = detectRouterBrandByIp(routerIp || Store.settings.routerIp);
+  return ROUTER_PROFILES[det] || ROUTER_PROFILES.general;
+}
+
+const DEFAULT_SETTINGS = {
+  wifiName: "",
+  routerIp: "192.168.1.1",
+  routerBrand: "general",
+  homeName: "WiFi Guard Home",
+  pwChangedAt: null
+};
 const CAT = {
   keluarga: { label: "Keluarga", emoji: "👨‍👩‍👧", cls: "t-fam", desc: "Perangkat milik anggota keluarga di rumah" },
   tamu:     { label: "Tamu", emoji: "🧳", cls: "t-guest", desc: "Teman, kerabat, atau kurir sementara" },
@@ -690,12 +841,279 @@ function ago(iso) {
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 }
 function normMac(v) {
-  const hex = String(v || "").toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12);
+  const raw = String(v || "").trim().toUpperCase();
+  // Mendukung AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, maupun 12 digit hex tanpa pemisah (AABBCCDDEEFF)
+  const hex = raw.replace(/[^0-9A-F]/g, "").slice(0, 12);
   return hex.match(/.{1,2}/g)?.join(":") || "";
 }
 const isMac = v => /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(v);
 const isIp = v => /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/.test(v);
 const appBase = () => location.origin + location.pathname.replace(/index\.html$/, "");
+
+/* ================= PURE QR CODE SVG GENERATOR (WIFI:T:WPA;S:...;P:...;;) ================= */
+const QR = (() => {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x; LOG[x] = i;
+    x <<= 1; if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+  function gfMul(a, b) { return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]; }
+  function rsGenPoly(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+  function rsEncode(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const res = new Uint8Array(data.length + ecLen);
+    res.set(data);
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  // [totalCodewords, ecPerBlock, numBlocksGroup1, dataPerBlockGroup1, numBlocksGroup2, dataPerBlockGroup2, alignCenters]
+  const VERSIONS = [
+    null,
+    [26, 7, 1, 19, 0, 0, []],
+    [44, 10, 1, 34, 0, 0, [6, 18]],
+    [70, 15, 1, 55, 0, 0, [6, 22]],
+    [100, 20, 1, 80, 0, 0, [6, 26]],
+    [134, 26, 1, 108, 0, 0, [6, 30]],
+    [172, 18, 2, 68, 0, 0, [6, 34]],
+    [196, 20, 2, 78, 0, 0, [6, 22, 38]],
+    [242, 24, 2, 97, 0, 0, [6, 24, 42]],
+    [292, 30, 2, 116, 0, 0, [6, 26, 46]],
+    [346, 18, 2, 68, 2, 69, [6, 28, 50]]
+  ];
+  const FORMAT_INFO = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+  const VERSION_INFO = [0, 0, 0, 0, 0, 0, 0, 0x07c94, 0x085bc, 0x09a99, 0x0a4d3];
+
+  function makeMatrix(text) {
+    const bytes = new TextEncoder().encode(text);
+    let ver = 1;
+    while (ver < VERSIONS.length) {
+      const v = VERSIONS[ver];
+      const cap = v[2] * v[3] + v[4] * v[5];
+      const headerBits = ver <= 9 ? 12 : 20;
+      if (bytes.length * 8 + headerBits <= cap * 8) break;
+      ver++;
+    }
+    if (ver >= VERSIONS.length) return null;
+
+    const v = VERSIONS[ver];
+    const totalData = v[2] * v[3] + v[4] * v[5];
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    bytes.forEach(b => pushBits(b, 8));
+    const maxBits = totalData * 8;
+    pushBits(0, Math.min(4, maxBits - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const pads = [0xec, 0x11];
+    let pi = 0;
+    while (bits.length < maxBits) pushBits(pads[pi++ & 1], 8);
+
+    const dataCW = new Uint8Array(totalData);
+    for (let i = 0; i < totalData; i++) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+      dataCW[i] = b;
+    }
+
+    const blocks = [], ecBlocks = [];
+    let offset = 0;
+    for (let b = 0; b < v[2]; b++) {
+      const slice = dataCW.slice(offset, offset + v[3]); offset += v[3];
+      blocks.push(slice); ecBlocks.push(rsEncode(slice, v[1]));
+    }
+    for (let b = 0; b < v[4]; b++) {
+      const slice = dataCW.slice(offset, offset + v[5]); offset += v[5];
+      blocks.push(slice); ecBlocks.push(rsEncode(slice, v[1]));
+    }
+
+    const finalCW = [];
+    const maxDataLen = Math.max(v[3], v[5]);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let b = 0; b < blocks.length; b++) if (i < blocks[b].length) finalCW.push(blocks[b][i]);
+    }
+    for (let i = 0; i < v[1]; i++) {
+      for (let b = 0; b < ecBlocks.length; b++) finalCW.push(ecBlocks[b][i]);
+    }
+
+    const size = ver * 4 + 17;
+    const mod = Array.from({ length: size }, () => new Int8Array(size));
+    const func = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFunc = (r, c, dark) => { mod[r][c] = dark ? 1 : -1; func[r][c] = 1; };
+
+    const placeFinder = (r, c) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const rr = r + dr, cc = c + dc;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const isBorder = dr === -1 || dr === 7 || dc === -1 || dc === 7;
+          const isDark = !isBorder && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFunc(rr, cc, isDark);
+        }
+      }
+    };
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    const ac = v[6];
+    for (let i = 0; i < ac.length; i++) {
+      for (let j = 0; j < ac.length; j++) {
+        const r = ac[i], c = ac[j];
+        if (func[r][c]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+          }
+        }
+      }
+    }
+
+    for (let i = 8; i < size - 8; i++) {
+      if (!func[6][i]) setFunc(6, i, i % 2 === 0);
+      if (!func[i][6]) setFunc(i, 6, i % 2 === 0);
+    }
+
+    setFunc(size - 8, 8, true);
+    for (let i = 0; i < 9; i++) {
+      if (!func[8][i]) func[8][i] = 1;
+      if (!func[i][8]) func[i][8] = 1;
+    }
+    for (let i = 0; i < 8; i++) {
+      func[8][size - 1 - i] = 1;
+      func[size - 1 - i][8] = 1;
+    }
+    if (ver >= 7) {
+      for (let i = 0; i < 6; i++) {
+        for (let j = 0; j < 3; j++) {
+          func[i][size - 11 + j] = 1;
+          func[size - 11 + j][i] = 1;
+        }
+      }
+    }
+
+    const allBits = [];
+    finalCW.forEach(cw => { for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1); });
+    let bi = 0, up = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < size; step++) {
+        const r = up ? size - 1 - step : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = right - dx;
+          if (!func[r][c]) {
+            const bit = bi < allBits.length ? allBits[bi++] : 0;
+            mod[r][c] = bit ? 1 : -1;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    const maskCond = [
+      (r, c) => (r + c) % 2 === 0,
+      (r, c) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+      (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+    ];
+
+    let bestPenalty = Infinity, bestGrid = null;
+    for (let m = 0; m < 8; m++) {
+      const g = mod.map((row, r) => row.map((val, c) => {
+        if (func[r][c]) return val === 1 ? 1 : 0;
+        const dark = val === 1;
+        return (maskCond[m](r, c) ? !dark : dark) ? 1 : 0;
+      }));
+      const fmt = FORMAT_INFO[m];
+      for (let i = 0; i <= 5; i++) g[8][i] = (fmt >> i) & 1;
+      g[8][7] = (fmt >> 6) & 1;
+      g[8][8] = (fmt >> 7) & 1;
+      g[7][8] = (fmt >> 8) & 1;
+      for (let i = 9; i < 15; i++) g[14 - i][8] = (fmt >> i) & 1;
+      for (let i = 0; i < 8; i++) g[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 8; i < 15; i++) g[size - 15 + i][8] = (fmt >> i) & 1;
+
+      if (ver >= 7) {
+        const vi = VERSION_INFO[ver];
+        for (let i = 0; i < 18; i++) {
+          const bit = (vi >> i) & 1;
+          g[Math.floor(i / 3)][size - 11 + (i % 3)] = bit;
+          g[size - 11 + (i % 3)][Math.floor(i / 3)] = bit;
+        }
+      }
+
+      let pen = 0, darkCount = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 0; c < size; c++) {
+          darkCount += g[r][c];
+          if (c > 0 && g[r][c] === g[r][c - 1]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; }
+          else run = 1;
+          if (r > 0 && c > 0 && g[r][c] === g[r - 1][c] && g[r][c] === g[r][c - 1] && g[r][c] === g[r - 1][c - 1]) pen += 3;
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (g[r][c] === g[r - 1][c]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; }
+          else run = 1;
+        }
+      }
+      const pct = Math.abs((darkCount * 100) / (size * size) - 50);
+      pen += Math.floor(pct / 5) * 10;
+      if (pen < bestPenalty) { bestPenalty = pen; bestGrid = g; }
+    }
+    return bestGrid;
+  }
+
+  function svg(text, px = 172) {
+    const g = makeMatrix(text);
+    if (!g) return "";
+    const n = g.length, pad = 2, total = n + pad * 2;
+    let d = "";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (g[r][c]) d += `M${c + pad},${r + pad}h1v1h-1z`;
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="QR Code WiFi"><rect width="${total}" height="${total}" fill="#ffffff" rx="1.5"/><path d="${d}" fill="#0f1b2d"/></svg>`;
+  }
+  return { svg };
+})();
+
+function escWifiField(s) {
+  return String(s || "").replace(/([\\;,:"])/g, "\\$1");
+}
+function buildWifiQrPayload(ssid, password, authType = "WPA") {
+  const s = escWifiField(ssid || Store.settings.wifiName || "WiFi-Rumah");
+  const p = escWifiField(password || "");
+  return `WIFI:T:${authType};S:${s};P:${p};;`;
+}
 
 /* ================= ICONS (SVG) ================= */
 const I = {
@@ -836,7 +1254,7 @@ async function doInstall() {
     <button class="btn btn-primary btn-block" data-act="close-sheet">Mengerti</button>`);
 }
 
-/* ================= AUTH ================= */
+/* ================= AUTH & MIGRASI LOKAL KE CLOUD ================= */
 const sessionAdapter = {
   getItem: k => { try { return localStorage.getItem(k) ?? sessionStorage.getItem(k); } catch (e) { return null; } },
   setItem: (k, v) => { try {
@@ -867,6 +1285,80 @@ async function hashPw(email, pw) {
   }
   let h = 5381; for (const ch of str) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
   return "x" + (h >>> 0).toString(16);
+}
+
+function getLocalGuestSnapshot() {
+  const guestId = "local-home-user";
+  const devs = LS.get(`gn_devices_${guestId}`, []);
+  const sets = LS.get(`gn_settings_${guestId}`, null);
+  return {
+    devices: Array.isArray(devs) ? devs : [],
+    settings: sets ? { ...DEFAULT_SETTINGS, ...sets } : null
+  };
+}
+
+function clearLocalGuestData() {
+  const guestId = "local-home-user";
+  ["devices", "settings", "queue", "lastsync", "lastimport"].forEach(k => LS.del(`gn_${k}_${guestId}`));
+  LS.del("gn_local_session");
+  SS.del("gn_local_session");
+}
+
+async function migrateLocalToCloudIfNeeded(cloudUid) {
+  if (Auth.mode !== "cloud" || !cloudUid) return 0;
+  const snap = getLocalGuestSnapshot();
+  const hasLocalDevs = snap.devices.length > 0;
+  const hasLocalSets = !!(snap.settings && (snap.settings.wifiName || snap.settings.routerIp !== DEFAULT_SETTINGS.routerIp || snap.settings.homeName !== DEFAULT_SETTINGS.homeName || snap.settings.pwChangedAt));
+  if (!hasLocalDevs && !hasLocalSets) return 0;
+
+  const msg = `Ditemukan <b>${snap.devices.length} perangkat</b>${hasLocalSets ? " dan pengaturan jaringan" : ""} dari mode Tanpa Akun di HP ini. Pindahkan otomatis ke akun cloud Anda sekarang?`;
+  const ok = await confirmDialog("Pindahkan Data Lokal ke Cloud?", msg, "Pindahkan", false);
+  if (!ok) return 0;
+
+  let moved = 0;
+  const now = new Date().toISOString();
+  snap.devices.forEach(d => {
+    const mac = normMac(d.mac);
+    if (!isMac(mac)) return;
+    const existing = Store.devices.find(x => x.mac === mac);
+    Store.upsertDevice({
+      ...(existing || {}),
+      id: existing ? existing.id : uuid(),
+      name: String(d.name || defaultDeviceName(mac)).slice(0, 60),
+      mac,
+      ip: isIp(String(d.ip || "").trim()) ? String(d.ip).trim() : "",
+      category: CAT[d.category] ? d.category : "unknown",
+      online: !!d.online,
+      notes: String(d.notes || "").slice(0, 120),
+      band: d.band || "",
+      rssi: typeof d.rssi === "number" ? d.rssi : null,
+      onlineSec: typeof d.onlineSec === "number" ? d.onlineSec : null,
+      lastSeen: d.lastSeen || null,
+      routerName: d.routerName || "",
+      blocked: !!d.blocked,
+      blockedAt: d.blockedAt || null,
+      createdAt: existing ? existing.createdAt : (d.createdAt || now),
+      firstSeen: existing ? existing.firstSeen : (d.firstSeen || d.createdAt || now)
+    });
+    moved++;
+  });
+
+  if (snap.settings) {
+    Store.saveSettings({
+      wifiName: snap.settings.wifiName || Store.settings.wifiName,
+      routerIp: isIp(snap.settings.routerIp) ? snap.settings.routerIp : Store.settings.routerIp,
+      routerBrand: snap.settings.routerBrand || detectRouterBrandByIp(snap.settings.routerIp) || Store.settings.routerBrand,
+      homeName: snap.settings.homeName || Store.settings.homeName,
+      pwChangedAt: snap.settings.pwChangedAt || Store.settings.pwChangedAt || null
+    });
+  }
+
+  Store.save();
+  if (Store.canSync) await Store.flush();
+  clearLocalGuestData();
+  render();
+  toast(`${moved} perangkat berhasil dipindahkan ke cloud`, "success");
+  return moved;
 }
 
 const Auth = {
@@ -911,6 +1403,7 @@ const Auth = {
       if (!sb) throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet lalu muat ulang aplikasi.");
       const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
       if (error) throw new Error(mapErr(error));
+      LS.del("gn_local_session"); SS.del("gn_local_session");
       this.user = mapUser(data.user); LS.set("gn_last_user", this.user);
       return this.user;
     }
@@ -938,6 +1431,7 @@ const Auth = {
       if (error) throw new Error(mapErr(error));
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error("Email sudah terdaftar. Silakan masuk.");
       if (!data.session) return { confirm: true };
+      LS.del("gn_local_session"); SS.del("gn_local_session");
       this.user = mapUser(data.user); LS.set("gn_last_user", this.user);
       return { confirm: false };
     }
@@ -971,7 +1465,7 @@ const Auth = {
 
 /* ================= DATA STORE ================= */
 const OPTIONAL_COLS = { devices: ["band", "rssi", "online_seconds", "last_seen", "router_name", "blocked", "blocked_at", "first_seen"],
-  settings: ["wifi_pw_changed_at"] };
+  settings: ["wifi_pw_changed_at", "router_brand"] };
 const num = v => (typeof v === "number" && isFinite(v)) ? v : null;
 const dropMissing = row => { const r = { ...row }; Store.missingCols.forEach(k => delete r[k]); return r; };
 const toRow = d => dropMissing({ id: d.id, user_id: Store.uid, name: d.name, mac: d.mac, ip: d.ip || null, category: d.category,
@@ -985,7 +1479,8 @@ const fromRow = (r, prev = {}) => ({ id: r.id, name: r.name, mac: r.mac, ip: r.i
   blocked: r.blocked ?? prev.blocked ?? false, blockedAt: r.blocked_at ?? prev.blockedAt ?? null,
   firstSeen: r.first_seen ?? prev.firstSeen ?? r.created_at });
 const settingsRow = () => dropMissing({ user_id: Store.uid, wifi_name: Store.settings.wifiName || "", router_ip: Store.settings.routerIp,
-  home_name: Store.settings.homeName, wifi_pw_changed_at: Store.settings.pwChangedAt || null, updated_at: new Date().toISOString() });
+  router_brand: Store.settings.routerBrand || "general", home_name: Store.settings.homeName,
+  wifi_pw_changed_at: Store.settings.pwChangedAt || null, updated_at: new Date().toISOString() });
 
 const Store = {
   uid: null, devices: [], settings: { ...DEFAULT_SETTINGS }, queue: [], syncing: false, lastSync: null, lastError: null, lastImport: null, missingCols: new Set(),
@@ -993,7 +1488,11 @@ const Store = {
   init(uid) {
     this.uid = uid;
     this.devices = LS.get(this.k("devices"), []);
-    this.settings = { ...DEFAULT_SETTINGS, ...LS.get(this.k("settings"), {}) };
+    const savedSet = LS.get(this.k("settings"), {});
+    this.settings = { ...DEFAULT_SETTINGS, ...savedSet };
+    if (!savedSet || !savedSet.routerBrand) {
+      this.settings.routerBrand = detectRouterBrandByIp(this.settings.routerIp);
+    }
     this.queue = LS.get(this.k("queue"), []);
     this.lastSync = LS.get(this.k("lastsync"), null);
     this.lastImport = LS.get(this.k("lastimport"), null);
@@ -1056,8 +1555,19 @@ const Store = {
       if (s.error) throw s.error;
       const prevById = new Map(this.devices.map(x => [x.id, x]));
       this.devices = d.data.map(r => fromRow(r, prevById.get(r.id)));
-      if (s.data) this.settings = { ...DEFAULT_SETTINGS, wifiName: s.data.wifi_name || "", routerIp: s.data.router_ip || DEFAULT_SETTINGS.routerIp, homeName: s.data.home_name || DEFAULT_SETTINGS.homeName, pwChangedAt: s.data.wifi_pw_changed_at ?? this.settings.pwChangedAt ?? null };
-      else this.enqueue({ type: "upsert", table: "settings", key: this.uid, row: settingsRow() });
+      if (s.data) {
+        const rip = s.data.router_ip || DEFAULT_SETTINGS.routerIp;
+        this.settings = {
+          ...DEFAULT_SETTINGS,
+          wifiName: s.data.wifi_name || "",
+          routerIp: rip,
+          routerBrand: s.data.router_brand || this.settings.routerBrand || detectRouterBrandByIp(rip),
+          homeName: s.data.home_name || DEFAULT_SETTINGS.homeName,
+          pwChangedAt: s.data.wifi_pw_changed_at ?? this.settings.pwChangedAt ?? null
+        };
+      } else {
+        this.enqueue({ type: "upsert", table: "settings", key: this.uid, row: settingsRow() });
+      }
       this.lastSync = new Date().toISOString(); this.lastError = null; this.save();
       return true;
     } catch (e) {
@@ -1273,7 +1783,11 @@ function wireAuth() {
 async function afterLogin() {
   Store.init(Auth.user.id);
   enterApp();
-  if (Store.cloud) { Store.pull().then(ok => ok && render()); }
+  if (Store.cloud) {
+    const ok = await Store.pull();
+    if (ok) render();
+    await migrateLocalToCloudIfNeeded(Auth.user.id);
+  }
 }
 async function logout() {
   const ok = await confirmDialog("Keluar dari akun?", "Anda perlu masuk kembali untuk membuka GuardNet.", "Keluar", true);
@@ -1368,6 +1882,7 @@ function render() {
 
 function renderDash() {
   const s = stats(), st = Store.settings;
+  const rp = getRouterProfile(st.routerBrand, st.routerIp);
   const h = new Date().getHours();
   const salam = h < 11 ? "Selamat pagi" : h < 15 ? "Selamat siang" : h < 18 ? "Selamat sore" : "Selamat malam";
   const pct = n => s.total ? (n / s.total * 100) : 0;
@@ -1379,7 +1894,7 @@ function renderDash() {
       <p>Pantau siapa saja yang memakai WiFi rumah Anda.</p>
       <div class="chips-row">
         <button class="info-chip" data-go="settings">${ic("wifi", 16)}${esc(st.wifiName || "Atur nama WiFi")}</button>
-        <button class="info-chip" data-act="open-router">${ic("router", 16)}${esc(st.routerIp)}</button>
+        <button class="info-chip" data-act="open-router">${ic("router", 16)}${esc(st.routerIp)} · ${esc(rp.id.toUpperCase())}</button>
       </div>
     </div>
     ${showInstall ? `<div class="banner"><span class="stat-ic t-fam" style="margin:0">${ic("install")}</span><div class="b-txt"><b>Pasang GuardNet</b><span>Akses cepat dari layar utama HP</span></div><button class="btn btn-primary btn-sm" data-act="install">Pasang</button><button class="sbtn" data-act="dismiss-install" aria-label="Tutup">${ic("x", 18)}</button></div>` : ""}
@@ -1409,12 +1924,12 @@ function renderDash() {
     </div>
     <div class="quick">
       <button class="qbtn" data-act="router-import"><span class="q-ic t-fam">${ic("download")}</span><span>Impor Router<small>${Store.lastImport ? "Update " + ago(Store.lastImport) : "WLAN Status / Topology"}</small></span></button>
-      <button class="qbtn" data-act="open-router"><span class="q-ic t-guest">${ic("router")}</span><span>Admin Router<small>${esc(st.routerIp)}</small></span></button>
+      <button class="qbtn" data-act="open-router"><span class="q-ic t-guest">${ic("router")}</span><span>Admin Router<small>${esc(st.routerIp)} (${esc(rp.label.split(" ")[0])})</small></span></button>
     </div>
     ${s.total ? `
       <div class="section-head"><h2>Perangkat Aktif & Terbaru</h2><button class="link" data-go="devices">Lihat semua ${ic("chev", 16)}</button></div>
       <div class="list">${recent.map(d => `
-        <button class="item" data-act="edit" data-id="${d.id}">
+        <button class="item" data-act="detail" data-id="${d.id}">
           ${avatar(d)}
           <span class="item-main"><b>${esc(d.name)}</b><span>${esc(d.ip || "IP belum diisi")} · ${esc(d.mac)}</span>${devMeta(d)}</span>
           ${d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category)}
@@ -1424,10 +1939,10 @@ function renderDash() {
       <div class="empty">
         <div class="e-ic t-fam">📡</div>
         <h3>Belum ada perangkat</h3>
-        <p>Data perangkat diambil dari daftar klien di halaman admin router Anda.</p>
+        <p>Data perangkat diambil dari daftar klien di halaman admin router Anda (${esc(rp.label)}).</p>
         <div class="steps">
           <div class="step"><i>1</i><span>Buka <b>Admin Router</b> (${esc(st.routerIp)}) dan masuk.</span></div>
-          <div class="step"><i>2</i><span>Buka menu <b>WLAN Status</b> (atau <b>Topology</b>), lalu tekan lama &amp; pilih <b>Pilih Semua (Select All) → Salin</b>.</span></div>
+          <div class="step"><i>2</i><span>Buka menu <b>WLAN Status</b> (atau <b>Topology</b> / <b>DHCP Clients</b>), lalu tekan lama &amp; pilih <b>Pilih Semua (Select All) → Salin</b>.</span></div>
           <div class="step"><i>3</i><span>Ketuk <b>Impor dari Router</b> dan tempel — otomatis terbaca semua sekaligus.</span></div>
         </div>
         <div class="empty-btns">
@@ -1474,14 +1989,67 @@ function renderDevList() {
       <thead><tr><th>Nama Device</th><th>MAC Address</th><th>IP Address</th><th>Kategori</th><th></th></tr></thead>
       <tbody>${list.map(d => `
         <tr>
-          <td class="c-name" data-label="Nama Device"><div class="dn">${avatar(d)}<div class="dn-txt"><b>${esc(d.name)}</b>${d.notes ? `<small>${esc(d.notes)}</small>` : ""}${devMeta(d)}<button class="status ${d.online ? "on" : ""}" data-act="toggle" data-id="${d.id}" title="Ketuk untuk ubah status"><i></i>${d.online ? "Online" : "Offline"}</button>${d.blocked ? `<button class="status blk" data-act="unblock" data-id="${d.id}" title="Ketuk untuk buka blokir">🚫 Diblokir</button>` : ""}</div></div></td>
+          <td class="c-name" data-label="Nama Device"><div class="dn">${avatar(d)}<div class="dn-txt"><button type="button" style="text-align:left;display:block;width:100%" data-act="detail" data-id="${d.id}"><b>${esc(d.name)}</b></button>${d.notes ? `<small>${esc(d.notes)}</small>` : ""}${devMeta(d)}<button class="status ${d.online ? "on" : ""}" data-act="toggle" data-id="${d.id}" title="Ketuk untuk ubah status"><i></i>${d.online ? "Online" : "Offline"}</button>${d.blocked ? `<button class="status blk" data-act="unblock" data-id="${d.id}" title="Ketuk untuk buka blokir">🚫 Diblokir</button>` : ""}</div></div></td>
           <td data-label="MAC Address"><button type="button" class="mac-copy" data-act="copy-mac" data-mac="${esc(d.mac)}" title="Ketuk untuk salin MAC">${esc(d.mac)}${ic("copy", 13)}</button></td>
           <td data-label="IP Address">${d.ip ? `<button type="button" class="mac-copy" data-act="copy-ip" data-ip="${esc(d.ip)}" title="Ketuk untuk salin IP">${esc(d.ip)}${ic("copy", 13)}</button>` : "—"}</td>
           <td data-label="Kategori">${d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category, d.id)}</td>
-          <td class="c-act"><button class="sbtn" data-act="edit" data-id="${d.id}" aria-label="Edit">${ic("edit", 18)}</button><button class="sbtn del" data-act="del" data-id="${d.id}" aria-label="Hapus">${ic("trash", 18)}</button></td>
+          <td class="c-act"><button class="sbtn" data-act="detail" data-id="${d.id}" aria-label="Detail">${ic("info", 18)}</button><button class="sbtn" data-act="edit" data-id="${d.id}" aria-label="Edit">${ic("edit", 18)}</button><button class="sbtn del" data-act="del" data-id="${d.id}" aria-label="Hapus">${ic("trash", 18)}</button></td>
         </tr>`).join("")}
       </tbody>
     </table></div>`;
+}
+
+function openDeviceDetail(id) {
+  const d = Store.devices.find(x => x.id === id);
+  if (!d) return;
+  const info = macInfo(d.mac);
+  const sg = sig(d.rssi);
+  const octets = d.mac.split(":");
+  openSheet(`
+    <div class="ucard-top" style="margin-bottom:8px">
+      ${avatar(d, 50)}
+      <div class="item-main">
+        <b>${esc(d.name)}</b>
+        <span>${d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category)} · <span class="${d.online ? "sig-good" : ""}">${d.online ? "Online" : "Offline"}</span></span>
+      </div>
+    </div>
+    <div class="mac-card" style="margin-top:8px">
+      <small>MAC Address · ketuk kotak untuk salin oktet</small>
+      ${macBoxes(d.mac)}
+      <div class="octet-copy-row">
+        ${octets.map((o, idx) => `<button type="button" class="octet-chip" data-cp-oct="${esc(o)}" title="Salin oktet ${idx + 1}">#${idx + 1}: ${esc(o)}</button>`).join("")}
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" id="detCopyMac" style="margin-top:10px">${ic("copy", 16)}Salin MAC Utuh</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-box"><small>IP Address</small><b>${esc(d.ip || "—")}</b></div>
+      <div class="detail-box"><small>Pita Frekuensi</small><b>${esc(d.band || "Tidak diketahui")}</b></div>
+      <div class="detail-box"><small>Kekuatan Sinyal</small><b class="${sg.cls}">${d.rssi != null ? `${esc(d.rssi)} dBm (${esc(sg.label)})` : "—"}</b></div>
+      <div class="detail-box"><small>Durasi Online</small><b>${d.online && d.onlineSec != null ? esc(fmtDur(d.onlineSec)) : (d.lastSeen ? "Terakhir " + esc(ago(d.lastSeen)) : "—")}</b></div>
+      <div class="detail-box full"><small>Vendor / Deteksi MAC</small><b>${esc(info.badge || (info.vendor ? `${info.vendor} (${info.typeHint})` : "Vendor tidak terdaftar di database lokal"))}</b></div>
+      ${d.routerName ? `<div class="detail-box full"><small>Nama di Router</small><b>${esc(d.routerName)}</b></div>` : ""}
+      ${d.notes ? `<div class="detail-box full"><small>Catatan</small><b>${esc(d.notes)}</b></div>` : ""}
+    </div>
+    <div class="sheet-actions">
+      ${d.blocked
+        ? `<button type="button" class="btn btn-soft" id="detBlock">${ic("unlock", 18)}Buka Blokir</button>`
+        : `<button type="button" class="btn btn-danger" id="detBlock">${ic("ban", 18)}Blokir Cepat</button>`}
+      <button type="button" class="btn btn-primary" id="detEdit">${ic("edit", 18)}Edit Device</button>
+    </div>
+    <button type="button" class="text-btn" data-act="close-sheet">Tutup</button>`, body => {
+    body.querySelector("#detCopyMac").onclick = () => copyText(d.mac, "MAC disalin");
+    body.querySelectorAll("[data-cp-oct]").forEach(btn => {
+      btn.onclick = () => copyText(btn.dataset.cpOct, "Oktet disalin");
+    });
+    body.querySelector("#detBlock").onclick = () => {
+      closeSheet();
+      setTimeout(() => d.blocked ? openUnblockGuide(d.id) : openBlockGuide(d.id), 300);
+    };
+    body.querySelector("#detEdit").onclick = () => {
+      closeSheet();
+      setTimeout(() => openDeviceForm(d.id), 300);
+    };
+  });
 }
 
 function openQuickCat(id) {
@@ -1520,7 +2088,7 @@ function renderUnknown() {
   $("#unkList").innerHTML = `<div class="ugrid">${list.map(d => `
     <div class="ucard" data-card="${d.id}">
       <div class="ucard-top">${avatar(d, 48)}
-        <div class="item-main"><b>${esc(d.name)}</b><span>Pertama terlihat ${ago(d.firstSeen || d.createdAt)}</span>
+        <div class="item-main"><button type="button" style="text-align:left;display:block;width:100%" data-act="detail" data-id="${d.id}"><b>${esc(d.name)}</b></button><span>Pertama terlihat ${ago(d.firstSeen || d.createdAt)}</span>
           <button class="status ${d.online ? "on" : ""}" data-act="toggle" data-id="${d.id}"><i></i>${d.online ? "Online" : "Offline"}</button></div>
         <button class="sbtn" data-act="edit" data-id="${d.id}" aria-label="Edit">${ic("edit", 18)}</button>
       </div>
@@ -1537,6 +2105,8 @@ function renderUnknown() {
 function renderSettings() {
   const st = Store.settings, u = Auth.user || {};
   const cloud = Auth.mode === "cloud";
+  const curBrand = (st.routerBrand && ROUTER_PROFILES[st.routerBrand]) ? st.routerBrand : detectRouterBrandByIp(st.routerIp);
+  const localSnap = cloud ? getLocalGuestSnapshot() : { devices: [] };
   $("#setWrap").innerHTML = `
     <div class="card">
       <div class="profile">
@@ -1548,8 +2118,14 @@ function renderSettings() {
 
     <div class="set-group"><h3>Jaringan Rumah</h3>
       <form class="card" id="setForm" novalidate>
-        <label class="fld"><span>Nama WiFi</span><input name="wifiName" maxlength="40" value="${esc(st.wifiName)}" placeholder="contoh: WiFi-Rumah"></label>
-        <label class="fld"><span>IP Router</span><input name="routerIp" inputmode="decimal" maxlength="15" value="${esc(st.routerIp)}" placeholder="192.168.1.1"><small class="hint">Alamat halaman admin router Anda</small></label>
+        <label class="fld"><span>Nama WiFi (SSID)</span><input name="wifiName" maxlength="40" value="${esc(st.wifiName)}" placeholder="contoh: WiFi-Rumah"></label>
+        <label class="fld"><span>Merk Router</span>
+          <select name="routerBrand" id="routerBrandSel">
+            ${Object.values(ROUTER_PROFILES).map(p => `<option value="${p.id}" ${curBrand === p.id ? "selected" : ""}>${esc(p.label)} (${esc(p.defaultIp)})</option>`).join("")}
+          </select>
+          <small class="hint">Menyesuaikan langkah blokir, buka blokir, dan ganti password WiFi</small>
+        </label>
+        <label class="fld"><span>IP Router</span><input name="routerIp" id="routerIpInp" inputmode="decimal" maxlength="15" value="${esc(st.routerIp)}" placeholder="192.168.1.1"><small class="hint" id="routerIpHint">Alamat halaman admin router Anda</small></label>
         <small class="err" data-err="routerIp"></small>
         <label class="fld"><span>Nama Rumah</span><input name="homeName" maxlength="40" value="${esc(st.homeName)}" placeholder="WiFi Guard Home"></label>
         <button class="btn btn-primary btn-block" type="submit">${ic("check", 18)}Simpan Pengaturan</button>
@@ -1578,6 +2154,8 @@ function renderSettings() {
           <button class="btn btn-soft btn-sm" id="installBtn" data-act="install">Pasang</button></div>
         <div class="row"><span class="r-ic t-on" id="syncIc">${ic("cloud")}</span><div class="r-txt"><b>Sinkronisasi</b><span id="syncInfo"></span></div>
           ${cloud ? `<button class="btn btn-soft btn-sm" data-act="sync">Sinkron</button>` : ""}</div>
+        ${cloud && localSnap.devices.length ? `<div class="row"><span class="r-ic t-unk">${ic("upload")}</span><div class="r-txt"><b>Migrasi Data Lokal</b><span>${localSnap.devices.length} perangkat mode lokal ditemukan di HP</span></div>
+          <button class="btn btn-soft btn-sm" data-act="migrate-local">Pindahkan</button></div>` : ""}
         <div class="row"><span class="r-ic t-guest">${ic("download")}</span><div class="r-txt"><b>Ekspor Data</b><span>Cadangkan perangkat & pengaturan (.json)</span></div>
           <button class="btn btn-ghost btn-sm" data-act="export">Ekspor</button></div>
         <div class="row"><span class="r-ic t-guest">${ic("upload")}</span><div class="r-txt"><b>Impor Data</b><span>Pulihkan dari file cadangan</span></div>
@@ -1592,15 +2170,41 @@ function renderSettings() {
     <div class="about"><div class="tb-logo">${logoSVG("ab")}</div><b>GuardNet</b> · Wi-Fi Monitoring<br>Versi ${APP_VERSION}<br>powered by <b>IdeA1</b></div>`;
 
   $("#darkSwitch").onchange = e => applyTheme(e.target.checked ? "dark" : "light");
-  const ipInp = $("#setForm").routerIp;
-  ipInp.oninput = () => { ipInp.value = ipInp.value.replace(/[^\d.]/g, ""); };
-  $("#setForm").onsubmit = e => {
+  const formEl = $("#setForm");
+  const ipInp = formEl.routerIp;
+  const brandSel = formEl.routerBrand;
+  const ipHint = formEl.querySelector("#routerIpHint");
+
+  brandSel.onchange = () => {
+    const prof = ROUTER_PROFILES[brandSel.value];
+    if (prof && prof.defaultIp) {
+      ipInp.value = prof.defaultIp;
+      ipHint.textContent = `Saran IP default ${prof.label}: ${prof.defaultIp}`;
+    }
+  };
+
+  ipInp.oninput = () => {
+    ipInp.value = ipInp.value.replace(/[^\d.]/g, "");
+    const det = detectRouterBrandByIp(ipInp.value.trim());
+    if (det !== "general" && brandSel.value === "general") {
+      brandSel.value = det;
+      ipHint.textContent = `Terdeteksi otomatis: ${ROUTER_PROFILES[det].label}`;
+    }
+  };
+
+  formEl.onsubmit = e => {
     e.preventDefault();
     const f = e.target, err = f.querySelector('[data-err="routerIp"]');
     const ip = f.routerIp.value.trim();
+    const chosenBrand = f.routerBrand.value || detectRouterBrandByIp(ip);
     err.textContent = ""; f.routerIp.classList.remove("invalid");
     if (!isIp(ip)) { err.textContent = "Format IP tidak valid (contoh: 192.168.1.1)"; f.routerIp.classList.add("invalid"); return; }
-    Store.saveSettings({ wifiName: f.wifiName.value.trim(), routerIp: ip, homeName: f.homeName.value.trim() || DEFAULT_SETTINGS.homeName });
+    Store.saveSettings({
+      wifiName: f.wifiName.value.trim(),
+      routerIp: ip,
+      routerBrand: chosenBrand,
+      homeName: f.homeName.value.trim() || DEFAULT_SETTINGS.homeName
+    });
     Store.commit();
     toast("Pengaturan disimpan", "success");
   };
@@ -1646,7 +2250,7 @@ function openDeviceForm(id) {
     <form id="devForm" novalidate>
       <label class="fld"><span>Nama Device *</span><input name="name" maxlength="60" value="${esc(d ? d.name : "")}" placeholder="contoh: Galaxy-A36-5G" autocomplete="off"></label>
       <small class="err" data-err="name"></small>
-      <label class="fld"><span>MAC Address *</span><input name="mac" maxlength="17" value="${esc(d ? d.mac : "")}" placeholder="AA:BB:CC:DD:EE:FF" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px"></label>
+      <label class="fld"><span>MAC Address *</span><input name="mac" maxlength="17" value="${esc(d ? d.mac : "")}" placeholder="AA:BB:CC:DD:EE:FF atau AABBCCDDEEFF" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px"></label>
       <small class="err" data-err="mac"></small>
       <label class="fld"><span>IP Address</span><input name="ip" inputmode="decimal" maxlength="15" value="${esc(d ? d.ip : "")}" placeholder="${esc(prefix)}.xxx" autocomplete="off"></label>
       <small class="err" data-err="ip"></small>
@@ -1735,22 +2339,39 @@ function sig(rssi) {
   if (rssi >= -75) return { label: "Sedang", cls: "sig-mid" };
   return { label: "Lemah", cls: "sig-bad" };
 }
-/* ================= OUI LOOKUP & DETEKSI MAC ACAK ================= */
+
+/* ================= EKSPANSI DATABASE VENDOR OUI (RUMAH TANGGA & IOT) ================= */
 const OUI_RAW = [
-  ["Samsung", "HP", ["00:12:47","00:15:99","00:16:32","00:17:C9","00:1A:8A","00:1D:25","00:1E:7D","00:21:19","00:23:39","00:24:54","00:26:37","08:08:C2","08:37:3D","08:D4:2B","10:1D:C0","14:49:E0","18:22:7E","1C:62:B8","20:64:32","24:4B:81","28:98:7B","2C:44:01","30:19:66","34:23:BA","38:0A:94","3C:5A:37","40:0E:85","44:4E:1A","48:44:F7","4C:BC:A5","50:01:BB","50:32:75","54:88:0E","58:C3:8B","5C:0A:5B","60:6B:BD","64:B3:10","68:48:98","6C:2F:2C","70:F9:27","74:45:CE","78:1F:DB","78:47:1D","7C:61:66","80:18:A7","84:25:DB","88:32:9B","8C:71:F8","90:18:7C","94:35:0A","98:52:B1","9C:02:98","A0:0B:BA","A8:06:00","AC:36:13","B0:72:BF","B4:07:F9","B8:5E:7B","BC:14:85","C0:BD:D1","C4:73:1E","C8:19:F7","CC:07:AB","D0:22:BE","D4:87:D8","D8:90:E8","DC:71:96","E0:99:71","E4:7C:F9","E8:50:8B","EC:1F:72","F0:25:B7","F4:09:D8","F8:04:2E","FC:A1:3E"]],
+  ["Samsung", "HP/TV", ["00:12:47","00:15:99","00:16:32","00:17:C9","00:1A:8A","00:1D:25","00:1E:7D","00:21:19","00:23:39","00:24:54","00:26:37","08:08:C2","08:37:3D","08:D4:2B","10:1D:C0","14:49:E0","18:22:7E","1C:62:B8","20:64:32","24:4B:81","28:98:7B","2C:44:01","30:19:66","34:23:BA","38:0A:94","3C:5A:37","40:0E:85","44:4E:1A","48:44:F7","4C:BC:A5","50:01:BB","50:32:75","54:88:0E","58:C3:8B","5C:0A:5B","60:6B:BD","64:B3:10","68:48:98","6C:2F:2C","70:F9:27","74:45:CE","78:1F:DB","78:47:1D","7C:61:66","80:18:A7","84:25:DB","88:32:9B","8C:71:F8","90:18:7C","94:35:0A","98:52:B1","9C:02:98","A0:0B:BA","A8:06:00","AC:36:13","B0:72:BF","B4:07:F9","B8:5E:7B","BC:14:85","C0:BD:D1","C4:73:1E","C8:19:F7","CC:07:AB","D0:22:BE","D4:87:D8","D8:90:E8","DC:71:96","E0:99:71","E4:7C:F9","E8:50:8B","EC:1F:72","F0:25:B7","F4:09:D8","F8:04:2E","FC:A1:3E"]],
   ["Apple", "HP/Mac", ["00:03:93","00:17:F2","00:1B:63","00:1E:C2","00:21:E9","00:23:12","00:25:00","00:26:BB","04:0C:CE","04:15:52","08:70:45","0C:3E:9F","10:40:F3","14:10:9F","18:E7:F4","1C:AB:A7","20:C9:D0","24:A0:74","28:CF:E9","2C:BE:08","30:90:AB","34:15:9E","38:C9:86","3C:07:54","40:33:1A","44:2A:60","48:60:BC","4C:8D:79","50:EA:D6","54:26:96","58:55:CA","5C:95:AE","60:03:08","64:B9:E8","68:96:7B","6C:40:08","70:56:81","74:E1:B6","78:31:C1","7C:D1:C3","80:E6:50","84:38:35","88:63:DF","8C:85:90","90:8D:6C","94:94:26","98:01:A7","9C:20:7B","A0:99:9B","A4:83:E7","A8:66:7F","AC:BC:32","B0:34:95","B4:F0:AB","B8:E8:56","BC:52:B7","C0:63:94","C4:2C:03","C8:2A:14","CC:08:E0","D0:23:DB","D4:9A:20","D8:30:62","DC:2B:2A","E0:AC:CB","E4:CE:8F","E8:80:2E","EC:35:86","F0:18:98","F4:5C:89","F8:1E:DF","FC:25:3F"]],
-  ["Xiaomi", "HP", ["04:CF:8C","0C:1D:AF","10:2A:B3","14:F6:5A","18:59:36","20:47:DA","28:6C:07","28:E3:1F","34:80:B3","34:CE:00","38:A4:ED","3C:BD:3E","4C:49:E3","50:64:2B","58:44:98","64:09:80","64:B4:73","64:CC:2E","68:DF:DD","74:23:44","74:51:BA","78:02:F8","78:11:DC","7C:1D:D9","80:AD:16","84:F3:EB","8C:BE:BE","98:FA:E3","9C:99:A0","A4:50:46","AC:C1:EE","B0:E2:35","C4:0B:CB","C4:6A:B7","D4:97:0B","E4:46:DA","EC:D0:9F","F0:B4:29","F4:8B:32","F8:A4:5F","FC:64:BA"]],
+  ["Xiaomi", "HP/IoT", ["04:CF:8C","0C:1D:AF","10:2A:B3","14:F6:5A","18:59:36","20:47:DA","28:6C:07","28:E3:1F","34:80:B3","34:CE:00","38:A4:ED","3C:BD:3E","4C:49:E3","50:64:2B","58:44:98","64:09:80","64:B4:73","64:CC:2E","68:DF:DD","74:23:44","74:51:BA","78:02:F8","78:11:DC","7C:1D:D9","80:AD:16","84:F3:EB","8C:BE:BE","98:FA:E3","9C:99:A0","A4:50:46","AC:C1:EE","B0:E2:35","C4:0B:CB","C4:6A:B7","D4:97:0B","E4:46:DA","EC:D0:9F","F0:B4:29","F4:8B:32","F8:A4:5F","FC:64:BA"]],
   ["OPPO/Realme", "HP", ["08:21:EF","14:30:04","18:3A:2D","1C:77:F6","24:09:95","2C:5B:B8","38:29:5A","3C:A3:08","44:04:44","4C:18:9A","54:40:AD","5C:17:D3","60:7E:CD","6C:5C:14","74:A7:8E","7C:2A:31","88:36:5F","8C:0E:E3","94:65:2D","A0:91:69","A4:3B:FA","AC:E0:10","BC:3A:EA","C0:9F:05","C8:F2:30","D0:59:E4","DC:6D:CD","E8:BB:A8","F4:F5:24","FC:1A:11"]],
   ["vivo", "HP", ["04:52:F3","10:F6:81","1C:5A:6B","24:41:8C","2C:A5:9C","38:E6:0A","48:5A:B6","54:92:09","60:83:34","6C:C7:EC","78:4F:43","84:9F:B5","90:67:1C","9C:D9:17","A8:9C:ED","B4:CB:57","C0:EE:FB","CC:79:CF","D8:C4:6A","E4:58:B8","F0:79:E8"]],
-  ["Huawei", "HP", ["00:18:82","00:25:9E","04:BD:70","0C:96:BF","10:47:80","18:C5:8A","20:F3:A3","28:31:52","30:D1:7E","38:F8:89","48:46:FB","54:89:98","60:DE:44","70:72:3C","80:B6:86","88:CE:FA","9C:28:EF","AC:E2:D3","BC:76:70","C8:D1:5E","D4:6A:A8","E0:24:7F","F4:C7:14"]],
+  ["Huawei", "HP/Router", ["00:18:82","00:25:9E","04:BD:70","0C:96:BF","10:47:80","18:C5:8A","20:F3:A3","28:31:52","30:D1:7E","38:F8:89","48:46:FB","54:89:98","60:DE:44","70:72:3C","80:B6:86","88:CE:FA","9C:28:EF","AC:E2:D3","BC:76:70","C8:D1:5E","D4:6A:A8","E0:24:7F","F4:C7:14"]],
   ["Infinix/Tecno", "HP", ["08:7E:64","14:57:9F","20:54:FA","2C:76:8A","38:01:95","48:13:7E","5C:E5:0C","70:3A:51","88:44:77","9C:64:8B","B4:43:26","C8:58:C0","DC:90:88","F0:6B:CA"]],
+  ["HP", "Laptop/Printer", ["00:0B:CD","00:11:0A","00:14:38","00:17:08","00:1A:4B","00:1E:0B","00:21:5A","00:23:7D","00:25:B3","10:1F:74","18:A9:05","2C:27:D7","30:E1:71","3C:D9:2B","44:31:92","64:31:50","6C:3B:E5","70:5A:0F","80:C1:6E","94:57:A5","A0:D3:C1","B4:99:BA","C4:34:6B","D8:9D:67","EC:8E:B5","F4:39:09"]],
+  ["Dell", "Laptop/PC", ["00:12:3F","00:14:22","00:18:8B","00:1A:A0","00:1C:23","00:1E:C9","00:21:70","00:21:9B","00:24:E8","00:26:B9","14:FE:B5","18:03:73","18:A9:9B","24:B6:FD","34:17:EB","44:A8:42","5C:26:0A","74:86:7A","78:2B:CB","84:2B:2B","98:90:96","A4:BA:DB","B8:CA:3A","C8:1F:66","D4:BE:D9","E0:DB:55","F0:1F:AF","F8:BC:12"]],
+  ["Acer", "Laptop/PC", ["00:16:36","00:17:C4","00:1E:68","00:21:85","00:22:68","00:24:81","00:26:2D","1C:75:08","20:16:B9","30:65:EC","48:5A:B6","54:04:A6","60:57:18","70:72:0D","88:53:2E","B8:86:87","C0:98:79","DC:0E:A1","F0:76:1C"]],
+  ["Lenovo", "Laptop/PC", ["00:06:1B","00:12:FE","04:7D:7B","14:36:C6","20:76:93","28:D2:44","34:13:E8","40:88:05","50:3C:C4","60:D9:A0","70:72:0D","80:CF:41","8C:70:5A","98:FF:D0","A4:17:31","B4:6D:83","C8:DD:C9","D8:71:57","E8:91:20","F8:A9:D0"]],
+  ["LG", "TV/Smart Home", ["00:1C:62","00:1E:75","00:22:A9","00:24:83","00:26:E2","00:34:DA","10:68:3F","20:28:3E","2C:54:CF","38:8C:50","40:B0:FA","58:A2:B5","64:99:5D","6C:D6:8A","74:A7:22","78:F8:82","88:C9:D0","9C:8E:99","A8:23:FE","B4:E6:2A","C4:36:55","CC:2D:83","DC:0B:1A","E8:F2:E2","F8:A9:D0"]],
+  ["Sharp", "TV/Smart Home", ["00:1A:E8","00:20:00","00:80:4F","04:E6:76","08:00:1F","20:A6:80","44:07:0B","4C:44:5B","78:1D:BA","84:7A:88","9C:5A:8A","C8:97:9F","D0:31:10","E0:B9:E5","F0:08:F1"]],
+  ["Hikvision", "CCTV/IP Cam", ["28:57:BE","44:19:B6","4C:11:BF","54:C4:15","80:48:9F","8C:E7:48","A0:39:F7","B4:A3:82","C0:56:E3","C4:2F:90","D4:E8:53","E0:62:90","EC:71:DB"]],
+  ["Ezviz", "CCTV/IP Cam", ["4C:BD:8F","64:DB:8B","84:9A:40","98:8B:0A","A4:14:37","BC:AD:28","CC:2C:B4","E4:30:22"]],
+  ["Dahua", "CCTV/IP Cam", ["00:12:17","08:19:A6","10:02:B5","24:52:6A","30:4B:07","3C:EF:8C","40:F4:EC","4C:11:AE","58:2A:F7","74:2F:68","90:02:A9","A0:BD:CD","B4:52:7E","E0:50:8B","E4:24:6C"]],
+  ["V380/IoT Cam", "CCTV/IP Cam", ["18:FE:34","5C:CF:7F","68:C6:3A","84:F3:EB","A0:20:A6","BC:DD:C2","D8:A0:1D","DC:4F:22"]],
+  ["Tuya/Bardi", "Smart Home/IoT", ["10:5A:17","24:A1:60","38:1F:8D","50:8A:06","68:57:2D","70:89:F5","7C:49:EB","84:E3:42","98:D8:63","B4:60:ED","C8:2E:47","D4:AD:FC","E8:48:B8","F4:CF:A2"]],
+  ["Sonoff/Espressif", "Smart Home/IoT", ["08:3A:F2","10:52:1C","18:FE:34","24:0A:C4","24:62:AB","24:6F:28","2C:3A:E8","30:AE:A4","3C:61:05","3C:71:BF","40:F5:20","48:3F:DA","4C:11:AE","54:32:04","5C:CF:7F","60:01:94","68:C6:3A","70:03:9F","7C:9E:BD","84:0D:8E","84:CC:A8","8C:AA:B5","94:B5:55","94:B9:7E","98:CD:AC","A0:20:A6","A4:CF:12","AC:67:B2","B4:E6:2D","BC:DD:C2","C4:4F:33","C8:2B:96","CC:50:E3","D8:A0:1D","DC:4F:22","E0:98:06","E8:DB:84","EC:FA:BC","F0:08:D1","F4:CF:A2"]],
+  ["BroadLink", "Smart Home/IoT", ["24:DF:A7","34:EA:34","78:0F:77","A0:43:B0","B4:43:0D","C8:F7:42","E8:70:72"]],
+  ["TP-Link", "Repeater/Router", ["00:1D:0F","00:23:CD","00:27:19","14:CC:20","1C:3B:F3","30:DE:4B","50:C7:BF","54:AF:97","60:32:B1","6C:5A:B0","78:44:76","84:D8:1B","98:48:27","A8:42:A1","B0:95:75","C0:06:C3","D8:47:32","E4:C3:2A","F0:A7:31"]],
+  ["Tenda", "Repeater/Router", ["04:95:E6","58:D9:C3","80:3F:5D","94:D9:B3","B0:95:75","C8:3A:35","D8:32:14","EC:17:2F"]],
+  ["D-Link", "Repeater/Router", ["00:05:5D","00:0D:88","00:11:95","00:13:46","00:15:E9","00:17:9A","00:19:5B","00:1B:11","00:1C:F0","00:1E:58","00:21:91","00:22:B0","00:24:01","14:D6:4D","1C:7E:E5","28:10:7B","30:B5:C2","78:54:2E","84:C9:B2","90:94:E4","B8:A3:86","C8:BE:19","F0:7D:68"]],
+  ["Ruijie/Reyee", "Repeater/Router", ["04:42:1A","18:0F:76","34:75:63","58:69:6C","70:4F:57","88:25:93","A8:0C:63","D4:6E:0E","F0:B4:29"]],
+  ["Totolink", "Repeater/Router", ["00:19:5B","20:76:00","30:B4:9E","48:5D:36","64:24:00","78:44:76","80:EA:96","C8:3A:35","E8:4E:06"]],
+  ["Mercusys", "Repeater/Router", ["28:87:BA","50:C7:BF","6C:5A:B0","84:D8:1B","98:48:27","B0:95:75","D8:47:32","E4:C3:2A"]],
   ["Intel", "Laptop/PC", ["00:02:B3","00:13:02","00:15:00","00:16:EA","00:19:D1","00:1B:77","00:1E:64","00:21:6A","00:22:FA","00:24:D6","00:26:C6","04:D3:B0","08:D4:0C","0C:8B:FD","10:02:B5","14:AB:C5","18:3D:A2","1C:1B:0D","24:77:03","28:B2:BD","30:3A:64","34:02:86","3C:A9:F4","40:25:C2","44:85:00","48:51:B7","4C:34:88","50:76:AF","54:27:1E","58:91:CF","5C:51:4F","60:57:18","64:80:99","68:05:CA","6C:29:95","70:1C:E7","74:E5:0B","78:92:9C","7C:7A:91","80:86:F2","84:3A:4B","88:B1:11","8C:EC:4B","90:2E:1C","94:65:9C","98:4F:EE","9C:B6:D0","A0:88:69","A4:34:D9","A8:6D:AA","AC:7B:A1","B0:35:9F","B4:B6:76","B8:08:CF","BC:77:37","C0:B6:F9","C4:85:08","C8:5B:76","CC:2F:71","D0:50:99","D4:3B:04","D8:FC:93","DC:53:60","E0:94:67","E4:A4:71","E8:B1:FC","EC:0E:C4","F0:D5:BF","F4:06:69","F8:16:54","FC:F8:AE"]],
   ["Realtek", "Laptop/PC", ["00:0E:2E","00:13:EF","00:17:31","00:E0:4C","08:57:00","10:FE:ED","18:D6:C7","1C:BF:CE","20:0D:B0","28:F3:66","30:B5:C2","34:E8:94","40:A5:EF","48:5D:60","50:3E:AA","54:E6:FC","60:E3:27","74:DA:38","80:1F:02","84:16:F9","90:F6:52","98:DA:C4","A0:F3:C1","B0:BE:76","C0:25:E9","C8:3A:35","D8:07:B6","E8:4E:06","EC:08:6B","F4:F2:6D"]],
   ["ASUS", "Laptop/PC", ["00:11:D8","00:15:F2","00:1D:60","04:92:26","08:60:6E","10:BF:48","14:DD:A9","1C:87:2C","2C:56:DC","30:85:A9","38:D5:47","40:B0:76","50:46:5D","60:45:CB","70:8B:CD","74:D0:2B","88:D7:F6","9C:5C:8E","AC:22:0B","B0:6E:BF","BC:AE:C5","D8:50:E6","E0:3F:49","F4:6D:04"]],
-  ["Lenovo", "Laptop/PC", ["00:06:1B","00:12:FE","04:7D:7B","14:36:C6","20:76:93","28:D2:44","34:13:E8","40:88:05","50:3C:C4","60:D9:A0","70:72:0D","80:CF:41","8C:70:5A","98:FF:D0","A4:17:31","B4:6D:83","C8:DD:C9","D8:71:57","E8:91:20","F8:A9:D0"]],
   ["MediaTek", "HP/Laptop", ["00:0C:43","00:17:7C","08:7A:4C","10:78:D2","18:00:2D","24:69:A5","30:5A:3A","38:2C:4A","44:33:4C","54:B8:0A","68:A3:C4","74:27:EA","80:D2:1D","90:94:E4","A0:40:A0","B0:4E:26","C4:6E:1F","D4:6E:0E","E8:94:F6","F8:D1:11"]],
-  ["TP-Link", "Repeater/IoT", ["00:1D:0F","00:23:CD","00:27:19","14:CC:20","1C:3B:F3","30:DE:4B","50:C7:BF","54:AF:97","60:32:B1","6C:5A:B0","78:44:76","84:D8:1B","98:48:27","A8:42:A1","B0:95:75","C0:06:C3","D8:47:32","E4:C3:2A","F0:A7:31"]],
-  ["Espressif", "Smart Home/IoT", ["08:3A:F2","10:52:1C","18:FE:34","24:0A:C4","24:62:AB","24:6F:28","2C:3A:E8","30:AE:A4","3C:61:05","3C:71:BF","40:F5:20","48:3F:DA","4C:11:AE","54:32:04","5C:CF:7F","60:01:94","68:C6:3A","70:03:9F","7C:9E:BD","84:0D:8E","84:CC:A8","8C:AA:B5","94:B5:55","94:B9:7E","98:CD:AC","A0:20:A6","A4:CF:12","AC:67:B2","B4:E6:2D","BC:DD:C2","C4:4F:33","C8:2B:96","CC:50:E3","D8:A0:1D","DC:4F:22","E0:98:06","E8:DB:84","EC:FA:BC","F0:08:D1","F4:CF:A2"]],
   ["Google", "TV/Streaming", ["00:1A:11","3C:5A:B4","54:60:09","6C:AD:F8","94:EB:2C","A4:77:33","D8:6C:63","F4:F5:D8","F4:F5:E8"]],
   ["Sony", "Konsol/TV", ["00:04:1F","00:13:15","00:19:C5","00:1D:0D","00:24:8D","28:0D:FC","70:9E:29","A8:E3:EE","BC:60:A7","F8:46:1C"]]
 ];
@@ -1769,7 +2390,7 @@ function macInfo(mac) {
   }
   const hit = OUI_MAP.get(m.slice(0, 8));
   if (hit) {
-    return { isRandom: false, vendor: hit.vendor, typeHint: hit.typeHint, badge: `${hit.vendor} · Kemungkinan ${hit.typeHint}` };
+    return { isRandom: false, vendor: hit.vendor, typeHint: hit.typeHint, badge: `${hit.vendor} · ${hit.typeHint}` };
   }
   return { isRandom: false, vendor: "", typeHint: "", badge: "" };
 }
@@ -1799,13 +2420,16 @@ function devMeta(d) {
   return `${parts.length ? `<small class="dev-meta">${parts.join(" · ")}</small>` : ""}${hint ? `<div>${hint}</div>` : ""}`;
 }
 
-/* ================= IMPOR DARI ROUTER (MULTI-FORMAT & SELECT ALL) ================= */
+/* ================= IMPOR DARI ROUTER (UNIVERSAL MULTI-ROUTER & MULTI-FORMAT) ================= */
 const MAC_ANY = /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i;
+const MAC_COMPACT = /^[0-9a-f]{12}$/i;
+const isMacToken = t => MAC_ANY.test(String(t || "").trim()) || MAC_COMPACT.test(String(t || "").trim());
+
 const CLIENT_CARD_RE = /^client[\s_-]*\d+$/i;
-const HEADER_RE = /^(host ?name|device ?name|name|nama( perangkat)?|mac( address)?|bssid|ip(v[46])?( address)?|online durati\w*|real-?time( rate)?|tx\/rx( rate)?|rssi|btm|rrm|802\.11( mode)?|band|ssid\d*|channel|authentication( type)?|encryption( type)?|access devices information|wlan associated devices|wlan device list|lan device list|wlan status|wlan basic|wlan advanced|wlan on\/off|wlan ssid status|local network|management & diagnosis|internet|status|topology|home|logout|refresh|more|apply|cancel|on|off|support(ed)?|unsupport(ed)?|enable(d)?|disable(d)?|dhcp|static|2\.4ghz|5ghz|open source notice)$/i;
+const HEADER_RE = /^(host ?name|client ?name|device ?name|name|nama( perangkat)?|mac( address)?|bssid|ip(v[46])?( address)?|assigned ?ip|lease ?time|connection ?type|signal( strength)?|online durati\w*|real-?time( rate)?|tx\/rx( rate)?|rssi|btm|rrm|802\.11( mode)?|band|ssid\d*|channel|authentication( type)?|encryption( type)?|access devices information|wlan associated devices|wlan device list|lan device list|dhcp clients( list)?|wireless statistics|wlan status|wlan basic|wlan advanced|wlan on\/off|wlan ssid status|local network|management & diagnosis|internet|status|topology|home|logout|refresh|more|apply|cancel|on|off|support(ed)?|unsupport(ed)?|enable(d)?|disable(d)?|dhcp|static|2\.4ghz|5ghz|open source notice)$/i;
 const notName = t => {
   const s = String(t || "").trim().replace(/:$/, "");
-  return !s || MAC_ANY.test(s) || isIp(s) || /::/.test(s) || CLIENT_CARD_RE.test(s) ||
+  return !s || isMacToken(s) || isIp(s) || /::/.test(s) || CLIENT_CARD_RE.test(s) ||
     /^802\.11/i.test(s) || /^ssid\s*\d+$/i.test(s) || /^©|copyright|all rights reserved/i.test(s) ||
     /^-?\d+(\.\d+)?\s*(dbm|s|m|h|d|bps|kbps|mbps|gbps|ghz|mhz)?$/i.test(s) ||
     /^\d{1,3}:\d{2}(:\d{2})?$/.test(s) || HEADER_RE.test(s);
@@ -1813,12 +2437,13 @@ const notName = t => {
 
 function parseDurationVal(str) {
   const s = String(str || "").trim();
+  if (/^permanent$|^infinite$/i.test(s)) return null;
   let m;
   if ((m = /^(\d+)\s*s$/i.exec(s))) return +m[1];
   if ((m = /^(?:(\d+)\s*d\s*)?(\d{1,2}):(\d{2}):(\d{2})$/i.exec(s))) {
     return (+(m[1] || 0) * 86400) + (+m[2] * 3600) + (+m[3] * 60) + (+m[4]);
   }
-  if ((m = /^(?:(\d+)\s*(?:h|jam)\s*)?(?:(\d+)\s*(?:m|mnt|menit)\s*)?(?:(\d+)\s*(?:s|detik))?$/i.exec(s)) && (m[1] || m[2] || m[3])) {
+  if ((m = /^(?:(\d+)\s*(?:h|hr|jam)\s*)?(?:(\d+)\s*(?:m|min|mnt|menit)\s*)?(?:(\d+)\s*(?:s|sec|detik))?$/i.exec(s)) && (m[1] || m[2] || m[3])) {
     return (+(m[1] || 0) * 3600) + (+(m[2] || 0) * 60) + (+(m[3] || 0));
   }
   return null;
@@ -1826,13 +2451,13 @@ function parseDurationVal(str) {
 
 function parseBandVal(str) {
   const s = String(str || "").trim().toLowerCase();
-  if (/5\s*ghz|\b5g\b|ssid\s*5/.test(s)) return "5G";
-  if (/2\.4\s*ghz|\b2\.4g\b|ssid\s*[12]/.test(s)) return "2.4G";
+  if (/5\s*ghz|\b5g\b|ssid\s*5|5\.0\s*g/.test(s)) return "5G";
+  if (/2\.4\s*ghz|\b2\.4g\b|ssid\s*[12]|2\.4\s*g/.test(s)) return "2.4G";
   const m = /^802\.11\s*([a-z/]+)/i.exec(s);
   if (m) {
     const x = m[1].replace(/\//g, "");
-    if (x === "ac" || x === "a") return "5G";
-    if (/^(n|g|b|bg|bgn|ng)$/.test(x)) return "2.4G";
+    if (x === "ac" || x === "a" || x === "ax5") return "5G";
+    if (/^(n|g|b|bg|bgn|ng|ax24)$/.test(x)) return "2.4G";
   }
   return "";
 }
@@ -1840,8 +2465,9 @@ function parseBandVal(str) {
 function tokenizeRouter(text) {
   const out = [];
   String(text || "").replace(/[\u00A0\u200B-\u200D\uFEFF]/g, " ").split(/\r?\n/).forEach(line => {
-    line.split("\t").map(c => c.trim()).filter(Boolean).forEach(c => {
-      const hasData = /([0-9a-f]{2}[:-]){5}[0-9a-f]{2}/i.test(c) || /\d+\.\d+\.\d+\.\d+/.test(c) || /-?\d+\s*(dbm|bps|kbps|mbps)\b/i.test(c);
+    // Pisahkan berdasarkan tab atau 2+ spasi berurutan (umum pada tabel Huawei, FiberHome, TP-Link)
+    line.split(/\t+|\s{2,}/).map(c => c.trim()).filter(Boolean).forEach(c => {
+      const hasData = /([0-9a-f]{2}[:-]){5}[0-9a-f]{2}|[0-9a-f]{12}/i.test(c) || /\d+\.\d+\.\d+\.\d+/.test(c) || /-?\d+\s*(dbm|bps|kbps|mbps)\b/i.test(c);
       if (/\s/.test(c) && hasData) {
         const norm = c.replace(/(-?\d+)\s+(dbm|s|bps|kbps|mbps|gbps)\b/gi, "$1$2");
         norm.split(/\s+/).forEach(x => x && out.push(x));
@@ -1868,7 +2494,7 @@ function mergeRec(found, rec) {
 function parseRouterText(text) {
   const t = tokenizeRouter(text), found = new Map();
 
-  // Pass 1: Parse WLAN Status card blocks ("Client-1", "Client-2", etc.)
+  // Pass 1: WLAN Status card blocks ("Client-1", "Client-2", etc.)
   const cardStarts = [];
   for (let i = 0; i < t.length; i++) {
     if (CLIENT_CARD_RE.test(t[i])) cardStarts.push(i);
@@ -1879,7 +2505,7 @@ function parseRouterText(text) {
     const rec = { mac: "", ip: "", host: "", onlineSec: null, rssi: null, band: "" };
     for (let j = start; j < end; j++) {
       const tok = t[j];
-      if (!rec.mac && MAC_ANY.test(tok)) {
+      if (!rec.mac && isMacToken(tok)) {
         rec.mac = normMac(tok);
         continue;
       }
@@ -1887,7 +2513,7 @@ function parseRouterText(text) {
         rec.ip = tok;
         continue;
       }
-      if (/^(host ?name|device ?name|nama( perangkat)?):?$/i.test(tok) && j + 1 < end && !notName(t[j + 1])) {
+      if (/^(host ?name|client ?name|device ?name|nama( perangkat)?):?$/i.test(tok) && j + 1 < end && !notName(t[j + 1])) {
         rec.host = t[j + 1].slice(0, 60);
         continue;
       }
@@ -1907,14 +2533,14 @@ function parseRouterText(text) {
     if (rec.mac) mergeRec(found, rec);
   }
 
-  // Pass 2: Parse tabular rows (Topology / Home: HostName -> MAC -> IP or MAC -> IP)
-  const startsRec = j => j + 1 < t.length && MAC_ANY.test(t[j]) && isIp(t[j + 1]) && t[j + 1] !== "0.0.0.0";
+  // Pass 2: Tabel dengan urutan HostName -> MAC -> IP atau MAC -> IP (ZTE Topology, Huawei, FiberHome)
+  const startsRec = j => j + 1 < t.length && isMacToken(t[j]) && isIp(t[j + 1]) && t[j + 1] !== "0.0.0.0";
   for (let i = 0; i < t.length - 1; i++) {
     if (!startsRec(i)) continue;
     const mac = normMac(t[i]);
     const host = i > 0 && !notName(t[i - 1]) ? t[i - 1].slice(0, 60) : "";
     const rec = { mac, ip: t[i + 1], host, onlineSec: null, rssi: null, band: "" };
-    for (let j = i + 2; j < Math.min(t.length, i + 16); j++) {
+    for (let j = i + 2; j < Math.min(t.length, i + 18); j++) {
       if (startsRec(j) || startsRec(j + 1) || CLIENT_CARD_RE.test(t[j])) break;
       let m;
       if (rec.onlineSec == null) {
@@ -1930,6 +2556,37 @@ function parseRouterText(text) {
     mergeRec(found, rec);
   }
 
+  // Pass 3: Tabel TP-Link DHCP Clients List / Wireless Statistics (Client Name -> MAC -> Assigned IP -> Lease Time)
+  for (let i = 0; i < t.length - 2; i++) {
+    if (!isMacToken(t[i])) continue;
+    const mac = normMac(t[i]);
+    if (found.has(mac)) continue;
+    let ip = "";
+    let onlineSec = null;
+    let band = "";
+    let rssi = null;
+    for (let k = i + 1; k < Math.min(t.length, i + 7); k++) {
+      if (isMacToken(t[k])) break;
+      if (!ip && isIp(t[k]) && t[k] !== "0.0.0.0") ip = t[k];
+      if (onlineSec == null) {
+        const dur = parseDurationVal(t[k]);
+        if (dur != null) onlineSec = dur;
+      }
+      if (!band) {
+        const b = parseBandVal(t[k]);
+        if (b) band = b;
+      }
+      const rm = /^(-\d+)\s*dbm$/i.exec(t[k]);
+      if (rssi == null && rm && +rm[1] < 0) rssi = +rm[1];
+    }
+    if (ip) {
+      let host = "";
+      if (i > 0 && !notName(t[i - 1])) host = t[i - 1].slice(0, 60);
+      else if (i + 2 < t.length && !notName(t[i + 2]) && t[i + 2] !== ip) host = t[i + 2].slice(0, 60);
+      mergeRec(found, { mac, ip, host, onlineSec, rssi, band });
+    }
+  }
+
   return [...found.values()];
 }
 
@@ -1941,11 +2598,12 @@ function openRouterImport() {
 }
 function showImportPaste() {
   const n = imp.found.size;
+  const rp = getRouterProfile(Store.settings.routerBrand, Store.settings.routerIp);
   openSheet(`
     <h2 class="sheet-title">Impor dari Router</h2>
-    <p class="sheet-desc">Salin seluruh halaman <b>WLAN Status</b> atau tabel <b>Topology</b> dari router, lalu tempel di sini — otomatis terbaca tanpa perlu menekan tombol lagi.</p>
+    <p class="sheet-desc">Salin seluruh halaman klien dari <b>${esc(rp.label)}</b> (WLAN Status, Topology, DHCP Clients, atau Wireless Statistics), lalu tempel di sini.</p>
     <div class="steps" style="margin:0 0 16px">
-      <div class="step"><i>1</i><span>Buka <b>Admin Router</b> → menu <b>WLAN Status</b> (memuat semua klien 2.4G &amp; 5G sekaligus) atau <b>Topology</b>.</span></div>
+      <div class="step"><i>1</i><span>Buka <b>Admin Router</b> (${esc(Store.settings.routerIp)}) → daftar klien WiFi / DHCP.</span></div>
       <div class="step"><i>2</i><span>Tekan lama teks di halaman router, pilih <b>Pilih Semua (Select All)</b>, lalu <b>Salin</b>.</span></div>
       <div class="step"><i>3</i><span>Tempel di kotak di bawah — otomatis pindah ke layar pratinjau!</span></div>
     </div>
@@ -2041,342 +2699,343 @@ function showImportPreview(justRead) {
           ${Object.entries(CAT).map(([k, c]) => `<option value="${k}" ${cat === k ? "selected" : ""}>${c.emoji} ${c.label}</option>`).join("")}</select>`}</span>
       </div>`;
     }).join("")}</div>
-    ${offline.length ? `<div class="inline-switch"><div><b>Tandai ${offline.length} perangkat lain Offline</b><small>Perangkat terdaftar yang tidak ada di daftar ini</small></div>
-      <label class="switch"><input type="checkbox" id="impOff" ${imp.markOffline ? "checked" : ""} aria-label="Tandai offline"><span></span></label></div>` : ""}
+    ${offline.length ? `<div class="inline-switch"><div><b>Tandai ${offline.length} perangkat lain Offline</b><small>${offline.slice(0, 3).map(d => esc(d.name)).join(", ")}${offline.length > 3 ? ", …" : ""}</small></div>
+      <label class="switch"><input type="checkbox" id="impOff" ${imp.markOffline ? "checked" : ""}><span></span></label></div>` : ""}
     <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" id="impMore">${ic("plus", 18)}Tambah Lagi</button>
+      <button type="button" class="btn btn-ghost" id="impMore">${ic("plus", 18)}Tambah Teks</button>
       <button type="button" class="btn btn-primary" id="impSave">${ic("check", 18)}Simpan (${items.length})</button>
     </div>`, body => {
-    body.querySelectorAll("select[data-mac]").forEach(sel => sel.onchange = () => {
-      imp.cats[sel.dataset.mac] = sel.value;
-      sel.closest(".imp-item").querySelector(".av").className = "av " + CAT[sel.value].cls;
+    body.querySelectorAll("select[data-mac]").forEach(s => s.onchange = () => {
+      imp.cats[s.dataset.mac] = s.value;
+      const av = s.closest(".imp-item").querySelector(".av");
+      if (av) av.className = "av " + CAT[s.value].cls;
     });
-    body.querySelectorAll("[data-bulk-cat]").forEach(btn => btn.onclick = () => {
-      const c = btn.dataset.bulkCat;
-      body.querySelectorAll("select[data-mac]").forEach(sel => {
-        sel.value = c;
-        imp.cats[sel.dataset.mac] = c;
-        sel.closest(".imp-item").querySelector(".av").className = "av " + CAT[c].cls;
-      });
-      toast(`Semua perangkat baru ditandai ${CAT[c].label}`, "info");
+    body.querySelectorAll("[data-bulk-cat]").forEach(btn => {
+      btn.onclick = () => {
+        const targetCat = btn.dataset.bulkCat;
+        items.filter(x => !x.d).forEach(x => { imp.cats[x.r.mac] = targetCat; });
+        showImportPreview(justRead);
+      };
     });
     const off = body.querySelector("#impOff"); if (off) off.onchange = () => imp.markOffline = off.checked;
     body.querySelector("#impMore").onclick = showImportPaste;
-    body.querySelector("#impSave").onclick = applyImport;
+    body.querySelector("#impSave").onclick = saveImport;
   });
 }
-function applyImport() {
-  const { items, offline } = importPlan();
-  const now = new Date().toISOString();
-  let nNew = 0, nUpd = 0, nOff = 0, nRen = 0;
+function saveImport() {
+  const { items, offline } = importPlan(), now = new Date().toISOString();
+  let added = 0, updated = 0, renamed = 0;
   items.forEach(({ r, d }) => {
-    const upd = { online: true, lastSeen: now };
-    if (r.ip) upd.ip = r.ip;
-    if (r.band) upd.band = r.band;
-    if (r.rssi != null) upd.rssi = r.rssi;
-    if (r.onlineSec != null) upd.onlineSec = r.onlineSec;
-    if (r.host) upd.routerName = r.host;
+    const patch = { ip: r.ip || (d && d.ip) || "", online: true, lastSeen: now };
+    if (r.band) patch.band = r.band;
+    if (r.rssi != null) patch.rssi = r.rssi;
+    if (r.onlineSec != null) patch.onlineSec = r.onlineSec;
+    if (r.host) patch.routerName = r.host;
     if (d) {
-      const nn = renameTo(d, r);
-      if (nn) { upd.name = nn; nRen++; }
-      Store.upsertDevice({ ...d, ...upd }); nUpd++;
-    }
-    else {
-      Store.upsertDevice({ id: uuid(), name: r.host || defaultDeviceName(r.mac), mac: r.mac, ip: r.ip || "",
-        category: imp.cats[r.mac] || "unknown", notes: "", createdAt: now, firstSeen: now, ...upd });
-      nNew++;
+      const newName = renameTo(d, r);
+      if (newName) { patch.name = newName; renamed++; }
+      Store.upsertDevice({ ...d, ...patch }); updated++;
+    } else {
+      Store.upsertDevice({ id: uuid(), name: r.host || defaultDeviceName(r.mac), mac: r.mac,
+        category: imp.cats[r.mac] || "unknown", notes: "", createdAt: now, firstSeen: now, ...patch });
+      added++;
     }
   });
-  if (imp.markOffline) offline.forEach(d => { Store.upsertDevice({ ...d, online: false, onlineSec: null }); nOff++; });
+  let offCount = 0;
+  if (imp.markOffline) offline.forEach(d => { Store.upsertDevice({ ...d, online: false }); offCount++; });
   Store.lastImport = now;
-  Store.save(); Store.commit();
-  closeSheet();
   imp = null;
-  toast(`Impor selesai: ${nNew} baru, ${nUpd} diperbarui${nRen ? `, ${nRen} nama baru` : ""}${nOff ? `, ${nOff} offline` : ""}`, "success", null, 4500);
-  const blockedSeen = items.filter(x => x.d && x.d.blocked);
-  if (blockedSeen.length) setTimeout(() => toast(`🚨 ${blockedSeen.length} perangkat diblokir masih terhubung!`, "error", { label: "Lihat", fn: () => { ui.filter = "blocked"; go("devices"); renderDevList(); } }, 8000), 900);
-  else if (nNew && Store.devices.some(x => x.category === "unknown" && !x.blocked)) setTimeout(() => toast("Periksa perangkat baru di menu Tak Dikenal", "info", { label: "Lihat", fn: () => go("unknown") }), 900);
+  Store.commit(); closeSheet();
+  const extra = [];
+  if (renamed) extra.push(`${renamed} nama diperbarui`);
+  if (offCount) extra.push(`${offCount} offline`);
+  toast(`Diimpor: ${added} baru, ${updated} diperbarui${extra.length ? " (" + extra.join(", ") + ")" : ""}`, "success");
 }
 
-/* ================= KEAMANAN: BLOKIR & PASSWORD ================= */
-const chev = () => ic("chev").replace('class="ic"', 'class="ic chev"');
-function fmtDate(iso, withTime) {
-  if (!iso) return "—";
-  const o = { day: "numeric", month: "long", year: "numeric" };
-  if (withTime) Object.assign(o, { hour: "2-digit", minute: "2-digit" });
-  return new Date(iso).toLocaleString("id-ID", o);
-}
-async function copyText(t, label) {
-  try { await navigator.clipboard.writeText(t); toast((label || "Disalin") + ": " + t, "success"); }
-  catch (e) {
-    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); toast((label || "Disalin") + ": " + t, "success"); } catch (er) { toast("Gagal menyalin. Catat secara manual.", "error"); }
-    ta.remove();
-  }
-}
-const ruleName = (d, sfx = "") => {
-  const base = isAutoName(d.name) || !String(d.name || "").replace(/[^A-Za-z0-9]/g, "")
-    ? "TN" + d.mac.replace(/:/g, "").slice(-4)
-    : String(d.name).replace(/[^A-Za-z0-9]/g, "");
-  return base.slice(0, 8).toUpperCase() + sfx;
-};
+/* ================= BLOKIR PERANGKAT & GANTI PASSWORD WIFI ================= */
+const chev = () => ic("chev", 20);
 const macBoxes = mac => `<div class="octets">${mac.split(":").map(o => `<span>${esc(o)}</span>`).join("")}</div>`;
-
-function openBlockGuide(id) {
-  const d = Store.devices.find(x => x.id === id); if (!d) return;
-  openSheet(`
-    <h2 class="sheet-title">🚫 Blokir ${esc(d.name)}</h2>
-    <p class="sheet-desc">Blokir dilakukan di halaman router. Ikuti langkahnya, lalu ketuk <b>Sudah Diblokir</b> agar GuardNet ikut mencatat.</p>
-    <div class="mac-card"><small>MAC Address · isi ke 6 kotak di router sesuai urutan</small>${macBoxes(d.mac)}
-      <button type="button" class="btn btn-soft btn-sm" id="cpMac">${ic("copy", 18)}Salin MAC</button></div>
-    <div class="steps" style="margin:16px 0">
-      <div class="step"><i>1</i><span>Ketuk <b>Buka Router</b>, login, lalu buka <b>Local Network → WLAN → WLAN Advanced</b>.</span></div>
-      <div class="step"><i>2</i><span>Di <b>Access Control-Mode</b>, ubah <b>SSID1</b> dan <b>SSID5</b> menjadi <b>Black List</b>, lalu <b>Apply</b>. Cukup sekali untuk semua blokir.</span></div>
-      <div class="step"><i>3</i><span>Di <b>Access Control-Rule</b>, ketuk <b>Create New Item</b>. Isi <b>Name</b>: <code class="k">${esc(ruleName(d, "24"))}</code>, <b>SSID</b>: SSID1, dan <b>MAC Address</b> seperti kotak di atas. Ketuk <b>Apply</b>.</span></div>
-      <div class="step"><i>4</i><span>Ketuk <b>Create New Item</b> lagi. Isi <b>Name</b>: <code class="k">${esc(ruleName(d, "5G"))}</code> (nama <b>harus berbeda</b> dari aturan pertama, maksimal 10 karakter), <b>SSID</b>: SSID5, MAC yang sama, lalu <b>Apply</b>. Ini agar jaringan 5G juga terblokir.</span></div>
-    </div>
-    <div class="warn-box">⚠️ Jangan pilih <b>White List</b>. Semua perangkat yang belum didaftarkan, termasuk HP Anda, bisa ikut terputus.</div>
-    <div class="note-box">💡 Jika perangkat ini muncul lagi dengan MAC lain, berarti pemiliknya tahu password WiFi. Cara paling ampuh: <button type="button" class="link-inline" data-act="pw-guide">ganti password WiFi</button>.</div>
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" data-act="open-router">${ic("router", 18)}Buka Router</button>
-      <button type="button" class="btn btn-danger-solid" id="doBlock">${ic("check", 18)}Sudah Diblokir</button>
-    </div>`, body => {
-    body.querySelector("#cpMac").onclick = () => copyText(d.mac, "MAC disalin");
-    body.querySelector("#doBlock").onclick = () => {
-      const cur = Store.devices.find(x => x.id === id) || d;
-      Store.upsertDevice({ ...cur, blocked: true, blockedAt: new Date().toISOString() });
-      Store.commit(); closeSheet();
-      toast(`${cur.name} ditandai Diblokir. Impor ulang nanti untuk memastikan sudah terputus.`, "success", null, 5000);
-    };
-  });
-}
-function openUnblockGuide(id) {
-  const d = Store.devices.find(x => x.id === id); if (!d) return;
-  openSheet(`
-    <h2 class="sheet-title">🔓 Buka Blokir ${esc(d.name)}</h2>
-    <p class="sheet-desc">Hapus aturan blokirnya di router, lalu ketuk <b>Sudah Dibuka</b>.</p>
-    <div class="mac-card"><small>MAC Address yang dicari</small>${macBoxes(d.mac)}</div>
-    <div class="steps" style="margin:16px 0">
-      <div class="step"><i>1</i><span>Buka <b>Local Network → WLAN → WLAN Advanced</b>.</span></div>
-      <div class="step"><i>2</i><span>Di <b>Access Control-Rule</b>, cari aturan bernama <code class="k">${esc(ruleName(d, "24"))}</code> dan <code class="k">${esc(ruleName(d, "5G"))}</code> (atau yang ber-MAC di atas).</span></div>
-      <div class="step"><i>3</i><span>Ketuk ikon <b>tempat sampah</b>, lalu <b>Apply</b>. Hapus juga aturan untuk SSID lainnya (SSID1 dan SSID5).</span></div>
-      <div class="step"><i>4</i><span>Jika sudah tidak ada perangkat yang diblokir, Anda boleh mengembalikan <b>Access Control-Mode</b> ke <b>No Filter</b>.</span></div>
-    </div>
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" data-act="open-router">${ic("router", 18)}Buka Router</button>
-      <button type="button" class="btn btn-primary" id="doUnblock">${ic("check", 18)}Sudah Dibuka</button>
-    </div>`, body => {
-    body.querySelector("#doUnblock").onclick = () => {
-      const cur = Store.devices.find(x => x.id === id) || d;
-      Store.upsertDevice({ ...cur, blocked: false, blockedAt: null });
-      Store.commit(); closeSheet();
-      toast(`Blokir ${cur.name} dibuka`, "success");
-    };
-  });
-}
-
+const fmtDate = (iso, withTime) => !iso ? "" : new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric",
+  ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) });
+const PW_DAYS = 90;
 function pwState() {
   const t = Store.settings.pwChangedAt;
   if (!t) return { set: false, days: null, due: false };
-  const days = Math.max(0, Math.floor((Date.now() - new Date(t).getTime()) / 86400000));
-  return { set: true, days, due: days >= 90 };
+  const days = Math.floor((Date.now() - new Date(t).getTime()) / 86400000);
+  return { set: true, days, due: days >= PW_DAYS };
 }
 function pwAlert() {
   const p = pwState();
-  if (p.set && !p.due) return "";
-  if (SS.get("gn_pw_dismiss") && !p.due) return "";
-  return `<button class="alert warnc" data-act="pw-guide"><span class="a-ic">${ic("key")}</span><span>${p.due
-    ? `<b>Password WiFi sudah ${p.days} hari tidak diganti</b><span>Disarankan ganti tiap 3 bulan untuk mencegah penyusup</span>`
-    : `<b>Kapan terakhir ganti password WiFi?</b><span>Catat tanggalnya agar GuardNet bisa mengingatkan Anda</span>`}</span>${chev()}</button>`;
+  if (Store.devices.some(d => d.blocked && d.online)) return "";
+  if (!p.set && Store.devices.some(d => d.blocked || d.category === "unknown"))
+    return `<button class="alert warnc" data-act="pw-guide"><span class="a-ic">${ic("key")}</span><span><b>Pertimbangkan mengganti password WiFi</b><span>Cara tercepat memutus perangkat asing · ketuk untuk panduan</span></span>${chev()}</button>`;
+  if (p.due)
+    return `<button class="alert warnc" data-act="pw-guide"><span class="a-ic">${ic("key")}</span><span><b>Password WiFi sudah ${p.days} hari</b><span>Sebaiknya diganti berkala agar tetap aman · ketuk untuk panduan</span></span>${chev()}</button>`;
+  return "";
 }
-function genPassword(len = 14) {
-  const sets = ["ABCDEFGHJKLMNPQRSTUVWXYZ", "abcdefghijkmnopqrstuvwxyz", "23456789", "@#%&*!?"];
-  const all = sets.join(""), rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
-  const out = sets.map(s => s[rnd(s.length)]);
-  while (out.length < len) out.push(all[rnd(all.length)]);
-  for (let i = out.length - 1; i > 0; i--) { const j = rnd(i + 1); [out[i], out[j]] = [out[j], out[i]]; }
-  return out.join("");
+const copyText = (txt, label = "Disalin") => navigator.clipboard?.writeText(txt).then(() => toast(label, "success"), () => toast("Salin manual: " + txt, "info"));
+
+function renderGuideSteps(steps, d) {
+  const shortBase = (d ? d.name.replace(/[^a-zA-Z0-9_-]/g, "") : "") || "Block";
+  const name24 = shortBase.slice(0, 10);
+  const name5g = (shortBase.slice(0, 8) + "5G").slice(0, 10);
+  const macVal = d ? d.mac : "";
+  return steps.map((tpl, idx) => {
+    const html = tpl
+      .replace(/\{NAME24\}/g, esc(name24))
+      .replace(/\{NAME5G\}/g, esc(name5g))
+      .replace(/\{MAC\}/g, esc(macVal));
+    return `<div class="step"><i>${idx + 1}</i><span>${html}</span></div>`;
+  }).join("");
 }
-function openPasswordGuide() {
-  const p = pwState();
-  const localDate = iso => { const x = iso ? new Date(iso) : new Date(); return new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-  const today = localDate();
+
+function openBlockGuide(id) {
+  const d = Store.devices.find(x => x.id === id); if (!d) return;
+  const st = Store.settings;
+  const rp = getRouterProfile(st.routerBrand, st.routerIp);
   openSheet(`
-    <h2 class="sheet-title">🔑 Ganti Password WiFi</h2>
-    <p class="sheet-desc">Cara paling ampuh mengusir penyusup: semua perangkat terputus, dan hanya yang tahu password baru yang bisa masuk lagi.</p>
-    <div class="mac-card"><small>Saran password kuat (dibuat acak di HP Anda, tidak disimpan)</small>
-      <div class="pw-box" id="pwBox">${esc(genPassword())}</div>
-      <div class="imp-actions" style="justify-content:center;margin:0">
-        <button type="button" class="btn btn-ghost btn-sm" id="pwNew">${ic("refresh", 18)}Acak Lagi</button>
-        <button type="button" class="btn btn-soft btn-sm" id="pwCopy">${ic("copy", 18)}Salin</button>
-      </div></div>
-    <div class="steps" style="margin:16px 0">
-      <div class="step"><i>1</i><span>Ketuk <b>Buka Router</b>, lalu buka <b>Local Network → WLAN → WLAN Basic → WLAN SSID Configuration</b>.</span></div>
-      <div class="step"><i>2</i><span>Buka <b>SSID1 (2.4GHz)</b>, isi <b>WPA Passphrase</b> dengan password baru, lalu <b>Apply</b>.</span></div>
-      <div class="step"><i>3</i><span>Ulangi untuk <b>SSID5 (5GHz)</b> dengan password yang sama.</span></div>
-      <div class="step"><i>4</i><span>Semua perangkat akan terputus, termasuk HP ini. Itu normal. Sambungkan ulang perangkat keluarga dengan password baru, lalu <b>impor ulang</b> di GuardNet untuk memastikan penyusup sudah hilang.</span></div>
+    <h2 class="sheet-title">Blokir Perangkat</h2>
+    <div class="router-badge">${ic("router", 14)}Profil Router: ${esc(rp.label)}</div>
+    <p class="sheet-desc">Blokir dilakukan di halaman admin router (<b>${esc(st.routerIp)}</b>) menggunakan <b>MAC Address</b> perangkat.</p>
+    <div class="warn-box">⚠️ <b>Pastikan MAC bukan MAC Acak</b> (lihat label di bawah). Jika memakai <b>MAC Acak</b>, ganti password WiFi agar perangkat tidak bisa masuk lagi.</div>
+    <div class="mac-card" style="margin-bottom:14px">
+      <small><b>${esc(d.name)}</b>${d.ip ? ` · IP ${esc(d.ip)}` : ""} · ketuk MAC untuk menyalin</small>
+      ${macBoxes(d.mac)}
+      ${macHintBadge(d.mac) ? `<div>${macHintBadge(d.mac)}</div>` : ""}
+      <button type="button" class="btn btn-soft btn-sm" id="cpMac" style="margin-top:10px">${ic("copy", 16)}Salin MAC</button>
     </div>
-    <div class="note-box">💡 <b>Tips:</b> minimal 12 karakter, campuran huruf besar-kecil, angka, dan simbol. Hindari nama, tanggal lahir, atau nomor HP. Untuk tamu, aktifkan <b>SSID2</b> sebagai WiFi Tamu dengan password berbeda agar password utama tidak perlu dibagikan.</div>
-    <label class="fld"><span>Tanggal terakhir password diganti${p.set ? ` · ${p.days} hari lalu` : ""}</span>
-      <input type="date" id="pwDate" max="${today}" value="${p.set ? localDate(Store.settings.pwChangedAt) : ""}"></label>
-    <small class="err" id="pwErr"></small>
-    <button type="button" class="btn btn-soft btn-block" id="pwToday" style="margin-bottom:10px">${ic("check", 18)}Saya baru menggantinya hari ini</button>
+    <div class="steps" style="margin:0 0 18px">
+      ${renderGuideSteps(rp.blockSteps, d)}
+    </div>
+    <div class="note-box">💡 Ingin memutus semua perangkat asing sekaligus? <button type="button" class="link-inline" id="goPw">Ganti password WiFi</button> saja.</div>
     <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" data-act="open-router">${ic("router", 18)}Buka Router</button>
-      <button type="button" class="btn btn-primary" id="pwSave">Simpan Tanggal</button>
+      <button type="button" class="btn btn-ghost" data-act="close-sheet">Batal</button>
+      <button type="button" class="btn btn-danger-solid" id="blkDone">${ic("ban", 18)}Tandai Diblokir</button>
     </div>`, body => {
-    const box = body.querySelector("#pwBox");
-    body.querySelector("#pwNew").onclick = () => { box.textContent = genPassword(); };
-    body.querySelector("#pwCopy").onclick = () => copyText(box.textContent, "Password disalin");
-    const save = val => {
-      Store.saveSettings({ pwChangedAt: new Date(val + "T12:00:00").toISOString() });
-      SS.del("gn_pw_dismiss");
-      Store.commit(); if (ui.tab === "settings") renderSettings();
-      closeSheet(); toast("Tanggal ganti password disimpan. GuardNet akan mengingatkan setelah 3 bulan.", "success", null, 4500);
-    };
-    body.querySelector("#pwToday").onclick = () => save(today);
-    body.querySelector("#pwSave").onclick = () => {
-      const v = body.querySelector("#pwDate").value;
-      if (!v) { body.querySelector("#pwErr").textContent = "Pilih tanggalnya dulu"; return; }
-      save(v);
+    body.querySelector("#cpMac").onclick = () => copyText(d.mac, "MAC disalin");
+    body.querySelector("#goPw").onclick = () => { closeSheet(); setTimeout(() => openPwGuide(d.id), 320); };
+    body.querySelector("#blkDone").onclick = () => {
+      Store.upsertDevice({ ...d, blocked: true, blockedAt: new Date().toISOString() });
+      Store.commit(); closeSheet();
+      toast(`${d.name} ditandai diblokir`, "success", { label: "Panduan Password", fn: () => openPwGuide(d.id) });
     };
   });
 }
 
-/* ================= EXPORT / IMPORT ================= */
-function exportData() {
-  const data = { app: "GuardNet", version: APP_VERSION, exportedAt: new Date().toISOString(), settings: Store.settings, devices: Store.devices };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `guardnet-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast("Data diekspor", "success");
+function openUnblockGuide(id) {
+  const d = Store.devices.find(x => x.id === id); if (!d) return;
+  const st = Store.settings;
+  const rp = getRouterProfile(st.routerBrand, st.routerIp);
+  openSheet(`
+    <h2 class="sheet-title">Buka Blokir</h2>
+    <div class="router-badge">${ic("router", 14)}Profil Router: ${esc(rp.label)}</div>
+    <p class="sheet-desc">Hapus aturan blokir untuk <b>${esc(d.name)}</b> di halaman admin router (<b>${esc(st.routerIp)}</b>), lalu aktifkan kembali di GuardNet.</p>
+    <div class="mac-card" style="margin-bottom:14px"><small>MAC Address · ketuk untuk menyalin</small>${macBoxes(d.mac)}<button type="button" class="btn btn-soft btn-sm" id="cpMacU" style="margin-top:6px">${ic("copy", 16)}Salin MAC</button></div>
+    <div class="steps" style="margin:0 0 18px">
+      ${renderGuideSteps(rp.unblockSteps, d)}
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" data-act="close-sheet">Batal</button>
+      <button type="button" class="btn btn-primary" id="unblkDone">${ic("unlock", 18)}Buka Blokir</button>
+    </div>`, body => {
+    body.querySelector("#cpMacU").onclick = () => copyText(d.mac, "MAC disalin");
+    body.querySelector("#unblkDone").onclick = () => {
+      Store.upsertDevice({ ...d, blocked: false, blockedAt: null });
+      Store.commit(); closeSheet(); toast(`${d.name} tidak lagi diblokir`, "success");
+    };
+  });
 }
-$("#importFile").onchange = async e => {
-  const file = e.target.files[0]; e.target.value = "";
-  if (!file) return;
-  try {
-    const data = JSON.parse(await file.text());
-    if (!data || !Array.isArray(data.devices)) throw new Error("bad");
-    const ok = await confirmDialog("Impor data?", `${data.devices.length} perangkat akan digabung dengan data saat ini. Perangkat dengan MAC yang sama akan diperbarui.`, "Impor");
-    if (!ok) return;
-    let n = 0;
-    data.devices.forEach(r => {
-      const mac = normMac(r.mac), name = String(r.name || "").trim().slice(0, 60);
-      if (!isMac(mac) || !name) return;
-      const ip = isIp(String(r.ip || "").trim()) ? String(r.ip).trim() : "";
-      const existing = Store.devices.find(x => x.mac === mac);
-      Store.upsertDevice({
-        ...(existing || {}), id: existing ? existing.id : uuid(), name, mac, ip,
-        category: CAT[r.category] ? r.category : "unknown",
-        online: !!r.online, notes: String(r.notes || "").slice(0, 120),
-        createdAt: existing ? existing.createdAt : (r.createdAt || new Date().toISOString())
-      });
-      n++;
-    });
-    if (data.settings && isIp(data.settings.routerIp)) Store.saveSettings({
-      wifiName: String(data.settings.wifiName || "").slice(0, 40), routerIp: data.settings.routerIp,
-      homeName: String(data.settings.homeName || DEFAULT_SETTINGS.homeName).slice(0, 40)
-    });
-    Store.commit(); renderSettings();
-    toast(`${n} perangkat berhasil diimpor`, "success");
-  } catch (err) { toast("File cadangan tidak valid", "error"); }
+
+const genPw = () => {
+  const c = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const a = new Uint32Array(12); crypto.getRandomValues(a);
+  return [...a].map((x, i) => (i === 4 || i === 8 ? "-" : "") + c[x % c.length]).join("");
 };
 
+function openPwGuide(focusId) {
+  const st = Store.settings, p = pwState();
+  const rp = getRouterProfile(st.routerBrand, st.routerIp);
+  const target = focusId && Store.devices.find(d => d.id === focusId);
+  const initialPw = genPw();
+  const initialQr = buildWifiQrPayload(st.wifiName, initialPw, "WPA");
+  openSheet(`
+    <h2 class="sheet-title">Ganti Password WiFi</h2>
+    <div class="router-badge">${ic("router", 14)}Profil Router: ${esc(rp.label)}</div>
+    <p class="sheet-desc">${target ? `Mengganti password WiFi akan memutuskan <b>${esc(target.name)}</b> beserta seluruh perangkat lain. ` : ""}Perangkat keluarga &amp; tamu perlu disambungkan ulang dengan password baru.</p>
+    <div class="${p.due ? "warn-box" : "note-box"}">${p.set ? `Terakhir diganti <b>${fmtDate(st.pwChangedAt)}</b> (${p.days} hari lalu)${p.due ? " — sudah melewati 90 hari, disarankan diganti." : "."}` : "Belum ada catatan kapan password WiFi terakhir diganti."}</div>
+    <div class="mac-card" style="margin-bottom:14px">
+      <small>Saran password baru (ketuk Acak untuk membuat yang lain)</small>
+      <div class="pw-box" id="pwVal">${esc(initialPw)}</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-soft btn-sm" id="pwCopy">${ic("copy", 16)}Salin</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="pwGen">${ic("refresh", 16)}Acak</button>
+      </div>
+      <div class="qr-wrap" id="qrBox">
+        ${QR.svg(initialQr, 168)}
+        <div class="qr-cap">Scan QR ini di kamera HP keluarga/tamu untuk terhubung ke <b>${esc(st.wifiName || "WiFi Rumah")}</b></div>
+        <div class="qr-raw" id="qrRaw">${esc(initialQr)}</div>
+      </div>
+    </div>
+    <div class="steps" style="margin:0 0 18px">
+      ${renderGuideSteps(rp.pwSteps, target || null)}
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" data-act="close-sheet">Tutup</button>
+      <button type="button" class="btn btn-primary" id="pwSaved">${ic("check", 18)}Sudah Diganti</button>
+    </div>`, body => {
+    const val = body.querySelector("#pwVal");
+    const qrBox = body.querySelector("#qrBox");
+    const qrRaw = body.querySelector("#qrRaw");
+    const refreshQr = (pwStr) => {
+      const payload = buildWifiQrPayload(st.wifiName, pwStr, "WPA");
+      qrBox.innerHTML = `${QR.svg(payload, 168)}<div class="qr-cap">Scan QR ini di kamera HP keluarga/tamu untuk terhubung ke <b>${esc(st.wifiName || "WiFi Rumah")}</b></div><div class="qr-raw" id="qrRaw">${esc(payload)}</div>`;
+    };
+    body.querySelector("#pwCopy").onclick = () => copyText(val.textContent, "Password disalin");
+    body.querySelector("#pwGen").onclick = () => {
+      const nextPw = genPw();
+      val.textContent = nextPw;
+      refreshQr(nextPw);
+    };
+    body.querySelector("#pwSaved").onclick = () => {
+      Store.saveSettings({ pwChangedAt: new Date().toISOString() });
+      Store.commit(); closeSheet(); toast("Tanggal ganti password dicatat", "success");
+    };
+  });
+}
+
+/* ================= EKSPOR / IMPOR JSON ================= */
+function exportData() {
+  const payload = { app: "GuardNet", version: APP_VERSION, exportedAt: new Date().toISOString(), settings: Store.settings, devices: Store.devices };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `guardnet-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Data berhasil diekspor", "success");
+}
+function importFile(file) {
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || !Array.isArray(data.devices)) throw new Error("Format file tidak dikenali.");
+      const clean = [];
+      for (const d of data.devices) {
+        const mac = normMac(d.mac);
+        if (!d.name || !isMac(mac)) continue;
+        clean.push({ id: d.id || uuid(), name: String(d.name).slice(0, 60), mac, ip: isIp(d.ip || "") ? d.ip : "",
+          category: CAT[d.category] ? d.category : "unknown", online: !!d.online, notes: String(d.notes || "").slice(0, 120),
+          createdAt: d.createdAt || new Date().toISOString() });
+      }
+      const ok = await confirmDialog("Impor data cadangan?", `Ditemukan <b>${clean.length} perangkat</b>. Data dengan MAC yang sama akan diperbarui.`, "Impor");
+      if (!ok) return;
+      clean.forEach(item => {
+        const ex = Store.devices.find(x => x.mac === item.mac);
+        Store.upsertDevice({ ...item, id: ex ? ex.id : item.id });
+      });
+      if (data.settings && typeof data.settings === "object") {
+        const rip = isIp(data.settings.routerIp) ? data.settings.routerIp : Store.settings.routerIp;
+        Store.saveSettings({
+          wifiName: typeof data.settings.wifiName === "string" ? data.settings.wifiName.slice(0, 40) : Store.settings.wifiName,
+          routerIp: rip,
+          routerBrand: (data.settings.routerBrand && ROUTER_PROFILES[data.settings.routerBrand]) ? data.settings.routerBrand : detectRouterBrandByIp(rip),
+          homeName: typeof data.settings.homeName === "string" && data.settings.homeName.trim() ? data.settings.homeName.trim().slice(0, 40) : Store.settings.homeName
+        });
+      }
+      Store.commit();
+      toast(`${clean.length} perangkat berhasil diimpor`, "success");
+    } catch (err) { toast(err.message || "File JSON tidak valid", "error"); }
+  };
+  reader.readAsText(file);
+}
+
 /* ================= GLOBAL EVENTS ================= */
-document.addEventListener("click", async e => {
-  const g = e.target.closest("[data-go]");
-  if (g) { go(g.dataset.go); return; }
-  const a = e.target.closest("[data-act]");
-  if (!a) return;
-  const id = a.dataset.id;
-  switch (a.dataset.act) {
-    case "add": openDeviceForm(); break;
-    case "edit": openDeviceForm(id); break;
-    case "del": deleteDevice(id); break;
-    case "toggle": toggleOnline(id); break;
-    case "mark": markDevice(id, a.dataset.cat); break;
-    case "quick-cat": openQuickCat(id); break;
-    case "copy-mac": e.stopPropagation(); copyText(a.dataset.mac, "MAC disalin"); break;
-    case "copy-ip": e.stopPropagation(); copyText(a.dataset.ip, "IP disalin"); break;
-    case "chip": ui.filter = a.dataset.cat; renderDevList(); break;
-    case "reset-filter": ui.filter = "all"; ui.query = ""; $("#devSearch").value = ""; renderDevList(); break;
-    case "filter": ui.filter = a.dataset.cat; ui.query = ""; $("#devSearch").value = ""; renderDevList(); go("devices"); break;
-    case "close-sheet": closeSheet(); break;
-    case "theme": applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); break;
-    case "install": doInstall(); break;
-    case "dismiss-install": SS.set("gn_install_dismiss", 1); renderDash(); break;
-    case "open-router": openRouterPortal(); break;
-    case "sample": loadSampleDevices(); break;
-    case "export": exportData(); break;
-    case "router-import": openRouterImport(); break;
-    case "block": openBlockGuide(id); break;
-    case "unblock": openUnblockGuide(id); break;
-    case "pw-guide": openPasswordGuide(); break;
-    case "import": $("#importFile").click(); break;
-    case "logout": logout(); break;
-    case "sync":
-      if (Auth.mode !== "cloud") { toast("Mode lokal: data tersimpan di HP ini", "info", null, 4000); break; }
-      if (!sb) { toast("Tidak dapat terhubung ke Supabase. Muat ulang saat online.", "warn"); break; }
-      if (!navigator.onLine) { toast("Sedang offline. Perubahan akan dikirim saat online.", "warn"); break; }
-      if (await Store.pull()) { render(); toast("Data tersinkron", "success"); }
-      else toast(Store.lastError ? "Sinkron gagal: " + Store.lastError : "Masih ada perubahan menunggu", "error");
-      break;
-  }
-});
-$("#devSearch").addEventListener("input", e => { ui.query = e.target.value; renderDevList(); });
-$("#searchClear").addEventListener("click", () => { ui.query = ""; $("#devSearch").value = ""; renderDevList(); $("#devSearch").focus(); });
-$("#devSort").addEventListener("change", e => { ui.sort = e.target.value; renderDevList(); });
-window.addEventListener("online", () => { updateSyncUI(); if (Store.uid) Store.pull().then(ok => ok && render()); });
-window.addEventListener("offline", () => { updateSyncUI(); if (Store.uid) toast("Offline — perubahan disimpan di HP", "warn"); });
-let lastPull = 0;
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && Store.uid && Store.cloud && Date.now() - lastPull > 30000) {
-    lastPull = Date.now(); Store.pull().then(ok => ok && render());
-  }
-});
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (Store.uid) render(); });
-window.addEventListener("appinstalled", () => { deferredPrompt = null; toast("GuardNet berhasil dipasang", "success"); if (Store.uid) render(); });
+function wireEvents() {
+  document.addEventListener("click", async e => {
+    const el = e.target.closest("[data-act],[data-go]"); if (!el) return;
+    if (el.dataset.go) return go(el.dataset.go);
+    const a = el.dataset.act, id = el.dataset.id;
+    if (a === "close-sheet") closeSheet();
+    else if (a === "add") openDeviceForm(null);
+    else if (a === "detail") openDeviceDetail(id);
+    else if (a === "quick-cat") openQuickCat(id);
+    else if (a === "edit") openDeviceForm(id);
+    else if (a === "del") deleteDevice(id);
+    else if (a === "toggle") toggleOnline(id);
+    else if (a === "block") openBlockGuide(id);
+    else if (a === "unblock") openUnblockGuide(id);
+    else if (a === "pw-guide") openPwGuide();
+    else if (a === "mark") markDevice(id, el.dataset.cat);
+    else if (a === "copy-mac") copyText(el.dataset.mac, "MAC disalin");
+    else if (a === "copy-ip") copyText(el.dataset.ip, "IP disalin");
+    else if (a === "open-router") openRouterPortal();
+    else if (a === "sample") loadSampleDevices();
+    else if (a === "router-import") openRouterImport();
+    else if (a === "migrate-local") await migrateLocalToCloudIfNeeded(Auth.user && Auth.user.id);
+    else if (a === "filter") { ui.filter = el.dataset.cat; renderDevList(); go("devices"); }
+    else if (a === "chip") { ui.filter = el.dataset.cat; renderDevList(); }
+    else if (a === "reset-filter") { ui.filter = "all"; ui.query = ""; $("#devSearch").value = ""; renderDevList(); }
+    else if (a === "theme") applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    else if (a === "install") doInstall();
+    else if (a === "dismiss-install") { SS.set("gn_install_dismiss", 1); renderDash(); }
+    else if (a === "export") exportData();
+    else if (a === "import") $("#importFile").click();
+    else if (a === "logout") logout();
+    else if (a === "sync") {
+      if (Auth.mode !== "cloud") return toast("Mode lokal aktif — data tersimpan di HP ini", "info");
+      if (!sb && HAS_SB) {
+        try {
+          await loadScript(SUPABASE_CDN);
+          sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: { storage: sessionAdapter, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+          });
+          Auth.libFailed = false;
+        } catch (err) {}
+      }
+      if (!navigator.onLine) return toast("Tidak ada koneksi internet", "warn");
+      if (!sb) return toast("Koneksi cloud belum tersedia. Periksa internet lalu coba lagi.", "warn");
+      const ok = await Store.pull(); render();
+      if (ok) toast("Data tersinkronisasi", "success");
+      else if (Store.lastError) toast("Gagal sinkron: " + Store.lastError, "error");
+    }
+  });
+  $("#devSearch").oninput = e => { ui.query = e.target.value; renderDevList(); };
+  $("#searchClear").onclick = () => { ui.query = ""; $("#devSearch").value = ""; renderDevList(); $("#devSearch").focus(); };
+  $("#devSort").onchange = e => { ui.sort = e.target.value; renderDevList(); };
+  $("#importFile").onchange = e => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ""; };
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; renderDash(); updateSettingsStatus(); });
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; toast("GuardNet berhasil dipasang!", "success"); renderDash(); updateSettingsStatus(); });
+  window.addEventListener("online", () => { updateSyncUI(); Store.flush(); });
+  window.addEventListener("offline", updateSyncUI);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("#app").hidden) Store.flush(); });
+}
 
 /* ================= BOOT ================= */
-async function boot() {
-  const saved = LS.get("gn_theme");
-  applyTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  injectStatic();
-  wireAuth();
-  setupPWA();
-  registerSW();
-
-  const recovery = /type=recovery/.test(location.hash);
-  setTimeout(() => progress(30, "Memuat aplikasi…"), 40);
-
-  await Auth.init();
-  progress(75, "Memeriksa sesi…");
-
-  const minDelay = wait(Auth.user ? 550 : 950);
-  if (Auth.user && !recovery) {
-    Store.init(Auth.user.id);
-    progress(100, "Siap");
-    await minDelay;
+(async function boot() {
+  injectStatic(); setupPWA(); wireEvents();
+  applyTheme(LS.get("gn_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  progress(30, "Memeriksa sesi…");
+  const sessionTask = Auth.init();
+  await wait(250); progress(65, "Menyiapkan data…");
+  const [user] = await Promise.all([sessionTask, wait(300)]);
+  progress(100, "Siap");
+  await wait(180);
+  if (user) {
+    Store.init(user.id);
     enterApp();
     hideSplashNow();
-    if (Store.cloud) Store.pull().then(ok => ok && render()).catch(() => {});
-    return;
+    if (Store.cloud) {
+      const ok = await Store.pull();
+      if (ok) render();
+      await migrateLocalToCloudIfNeeded(user.id);
+    }
+  } else {
+    showAuth("login");
+    hideSplashNow();
   }
-
-  progress(100, "Siap");
-  await minDelay;
-
-  if ($("#auth").hidden || !$("[data-view='newpass']").classList.contains("active")) {
-    if (recovery) showAuth("newpass");
-    else showAuth("login");
-  }
-  hideSplashNow();
-}
-boot();
+  registerSW();
+})();
 </script>
 </body>
 </html>
