@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   GuardNet – Wi-Fi Monitoring  |  v1.0.0  |  powered by IdeA1
+   GuardNet – Wi-Fi Monitoring  |  v1.3.0  |  powered by IdeA1
    ========================================================= */
 :root{
   --font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -60,22 +60,22 @@ button{cursor:pointer;background:none;border:0}
 .ic{flex-shrink:0;display:block}
 
 /* ================= SPLASH ================= */
-#splash{position:fixed;inset:0;z-index:200;background:#0a1029;display:flex;flex-direction:column;align-items:center;transition:opacity .5s ease,visibility .5s}
+#splash{position:fixed;inset:0;z-index:200;background:#0a1029;display:flex;flex-direction:column;align-items:center;transition:opacity .4s ease,visibility .4s}
 #splash.out{opacity:0;visibility:hidden}
 .splash-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 4vh}
-.splash-logo{width:min(44vw,210px);aspect-ratio:1;filter:drop-shadow(0 14px 40px rgba(30,100,220,.28));animation:logoIn .9s cubic-bezier(.2,.9,.3,1.2) both}
+.splash-logo{width:min(40vw,190px);aspect-ratio:1;filter:drop-shadow(0 14px 40px rgba(30,100,220,.28));animation:logoIn .65s cubic-bezier(.2,.9,.3,1.2) both}
 .splash-logo svg,.auth-logo svg,.tb-logo svg{width:100%;height:100%;display:block}
 .brand-title{font-weight:700;color:#fff;letter-spacing:-.5px;line-height:1.1;text-align:center}
 .brand-sub{font-weight:500;color:#8e9fc2;text-align:center}
-#splash .brand-title{font-size:clamp(40px,12vw,54px);margin-top:22px;animation:fadeUp .7s .25s both}
-#splash .brand-sub{font-size:clamp(18px,5.4vw,24px);margin-top:4px;animation:fadeUp .7s .35s both}
-.loader{width:min(52vw,200px);height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:44px;animation:fadeUp .6s .5s both;position:relative}
-.loader-bar{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#1e6fd9 0%,#62b4ff 50%,#1e6fd9 100%);background-size:200% 100%;animation:shimmer 1.1s linear infinite;transition:width .6s cubic-bezier(.4,0,.2,1);box-shadow:0 0 14px rgba(80,160,255,.7)}
-.loader-text{margin-top:14px;font-size:12.5px;color:#6c7ea6;letter-spacing:.3px;min-height:18px;animation:fadeUp .6s .55s both}
+#splash .brand-title{font-size:clamp(38px,11vw,50px);margin-top:20px;animation:fadeUp .55s .15s both}
+#splash .brand-sub{font-size:clamp(17px,5vw,22px);margin-top:4px;animation:fadeUp .55s .22s both}
+.loader{width:min(52vw,200px);height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:36px;animation:fadeUp .5s .3s both;position:relative}
+.loader-bar{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#1e6fd9 0%,#62b4ff 50%,#1e6fd9 100%);background-size:200% 100%;animation:shimmer 1.1s linear infinite;transition:width .35s cubic-bezier(.4,0,.2,1);box-shadow:0 0 14px rgba(80,160,255,.7)}
+.loader-text{margin-top:12px;font-size:12.5px;color:#6c7ea6;letter-spacing:.3px;min-height:18px;animation:fadeUp .5s .35s both}
 .powered{color:#8a93a8;font-size:15px;text-align:center;padding:16px 0 calc(28px + var(--safe-b))}
 .powered b{color:#cdd4e2;font-weight:600}
-@keyframes logoIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes logoIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes shimmer{from{background-position:200% 0}to{background-position:0 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -83,47 +83,50 @@ button{cursor:pointer;background:none;border:0}
 .auth{position:fixed;inset:0;z-index:150;overflow-y:auto;color:#fff;
   background:radial-gradient(130% 75% at 50% 30%,#2565b0 0%,#17437f 28%,#0f2a59 55%,#0b1835 80%,#090f26 100%)}
 .auth-view{display:none;min-height:100dvh}
-.auth-view.active{display:block;animation:fadeIn .45s ease}
+.auth-view.active{display:block;animation:fadeIn .38s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.auth-inner{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(var(--safe-t) + 11vh) 24px 0}
-.auth-logo{width:min(34vw,150px);aspect-ratio:1;filter:drop-shadow(0 0 34px rgba(70,150,255,.55)) drop-shadow(0 0 10px rgba(70,150,255,.35))}
+.auth-inner{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(var(--safe-t) + 9vh) 24px 0}
+.auth-logo{width:min(32vw,140px);aspect-ratio:1;filter:drop-shadow(0 0 34px rgba(70,150,255,.55)) drop-shadow(0 0 10px rgba(70,150,255,.35))}
 .auth-view.compact .auth-inner{padding-top:calc(var(--safe-t) + 6vh)}
 .auth-view.compact .auth-logo{width:min(24vw,104px)}
-.auth .brand-title{font-size:clamp(36px,10.5vw,48px);margin-top:10px}
-.auth .brand-sub{font-size:clamp(17px,4.8vw,21px);color:#9fb0cf}
+.auth .brand-title{font-size:clamp(34px,10vw,46px);margin-top:10px}
+.auth .brand-sub{font-size:clamp(16px,4.6vw,20px);color:#9fb0cf}
 .auth-view.compact .brand-title{font-size:clamp(30px,8.5vw,38px)}
-.auth-form{width:100%;max-width:380px;margin-top:44px;display:flex;flex-direction:column;gap:20px}
-.auth-view.compact .auth-form{margin-top:28px;gap:16px}
+.auth-form{width:100%;max-width:380px;margin-top:36px;display:flex;flex-direction:column;gap:18px}
+.auth-view.compact .auth-form{margin-top:26px;gap:16px}
 .auth-head{text-align:center;margin:-8px 0 2px}
 .auth-head h2{font-size:20px;font-weight:600}
 .auth-head p{font-size:14px;color:#a9b8d3;margin-top:4px;line-height:1.5}
 .afield{position:relative;display:block}
-.afield input{width:100%;height:58px;border-radius:12px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);color:#fff;font-size:17px;font-weight:500;padding:0 50px 0 56px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.afield input{width:100%;height:56px;border-radius:12px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);color:#fff;font-size:16.5px;font-weight:500;padding:0 50px 0 54px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
 .afield input::placeholder{color:rgba(222,231,246,.72);font-weight:400}
 .afield input:focus{border-color:#7cb3ff;background:rgba(255,255,255,.19);box-shadow:0 0 0 4px rgba(100,165,255,.18)}
 .afield .aico{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:rgba(222,231,246,.78);pointer-events:none}
 .aeye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:rgba(222,231,246,.7)}
 .aeye:active{background:rgba(255,255,255,.1)}
-.remember{display:flex;align-items:center;gap:10px;font-size:15px;color:#c8d4e8;cursor:pointer;margin:-4px 0 -2px 4px;user-select:none;width:max-content}
+.remember{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#c8d4e8;cursor:pointer;margin:-4px 0 -2px 4px;user-select:none;width:max-content}
 .remember input{position:absolute;opacity:0;pointer-events:none}
 .cbox{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);display:grid;place-items:center;transition:.2s}
 .cbox::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .2s}
 .remember input:checked+.cbox{background:#2f7bc4;border-color:#5a9ae0}
 .remember input:checked+.cbox::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
 .remember input:focus-visible+.cbox{box-shadow:0 0 0 3px rgba(100,165,255,.4)}
-.btn-auth{height:58px;border-radius:999px;background:#2f7bc4;color:#fff;font-size:18px;font-weight:700;letter-spacing:.6px;box-shadow:0 10px 28px rgba(10,70,160,.35);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,background .2s}
+.btn-auth{height:56px;border-radius:999px;background:#2f7bc4;color:#fff;font-size:17px;font-weight:700;letter-spacing:.6px;box-shadow:0 10px 28px rgba(10,70,160,.35);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,background .2s}
 .btn-auth:hover{background:#3586d3}
 .btn-auth:active{transform:scale(.98)}
 .btn-auth:disabled{opacity:.75;cursor:wait}
+.btn-auth-ghost{height:46px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#e2ecff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .15s}
+.btn-auth-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-auth-ghost:active{transform:scale(.98)}
 .spinner{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
-.auth-link{color:#b9c7de;text-decoration:underline;text-underline-offset:3px;font-size:16px;align-self:center;padding:4px 8px}
-.auth-switch{text-align:center;font-size:15px;color:#a9b8d3;margin-top:-6px}
+.auth-link{color:#b9c7de;text-decoration:underline;text-underline-offset:3px;font-size:15px;align-self:center;padding:4px 8px}
+.auth-switch{text-align:center;font-size:14.5px;color:#a9b8d3;margin-top:-4px}
 .auth-switch button{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
 .auth-alert{display:none;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
 .auth-alert.show{display:block;animation:fadeUp .3s}
 .auth-alert.error{background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.45);color:#fecaca}
 .auth-alert.success{background:rgba(34,197,94,.15);border:1px solid rgba(74,222,128,.45);color:#bbf7d0}
-.auth-mode{margin-top:auto;padding-top:28px;font-size:12px;color:#7d8fb3;text-align:center;display:flex;align-items:center;gap:6px}
+.auth-mode{margin-top:auto;padding-top:24px;font-size:12px;color:#7d8fb3;text-align:center;display:flex;align-items:center;gap:6px}
 .auth-spacer{flex:1}
 
 /* ================= APP SHELL ================= */
@@ -143,15 +146,15 @@ button{cursor:pointer;background:none;border:0}
 
 main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--safe-b) + 28px)}
 .page{display:none}
-.page.active{display:block;animation:pageIn .35s ease}
-@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page.active{display:block;animation:pageIn .3s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:10px 2px 16px}
 .page-head h1{font-size:26px;font-weight:700;letter-spacing:-.4px}
-.page-head p{font-size:14px;color:var(--muted);margin-top:2px}
+.page-head p{font-size:13.5px;color:var(--muted);margin-top:2px}
 
 .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 4px 12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 4px 12px}
 .section-head h2{font-size:17px;font-weight:600}
 .link{color:var(--primary);font-weight:600;font-size:14px;display:flex;align-items:center;gap:2px}
 
@@ -160,7 +163,8 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 .greet h1{font-size:24px;font-weight:700;letter-spacing:-.3px}
 .greet p{color:var(--muted);font-size:14px;margin-top:2px}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.info-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:500;color:var(--text)}
+.info-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:500;color:var(--text);transition:transform .15s}
+.info-chip:active{transform:scale(.96)}
 .info-chip .ic{color:var(--primary)}
 
 /* Hero */
@@ -184,7 +188,8 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
 /* Alert */
-.alert{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 14px;border-radius:18px;background:var(--unk-soft);color:var(--text);text-align:left;width:100%}
+.alert{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 14px;border-radius:18px;background:var(--unk-soft);color:var(--text);text-align:left;width:100%;transition:transform .15s}
+.alert:active{transform:scale(.98)}
 .alert .a-ic{width:40px;height:40px;border-radius:12px;background:var(--unk);color:#fff;display:grid;place-items:center;flex-shrink:0}
 .alert b{font-size:14.5px;display:block;color:var(--text)}
 .alert.danger b{color:var(--danger)}
@@ -201,9 +206,11 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 
 /* Stats */
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-.stat{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;text-align:left;display:flex;flex-direction:column;transition:transform .15s}
+.stat{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;text-align:left;display:flex;flex-direction:column;position:relative;transition:transform .15s}
 .stat:active{transform:scale(.97)}
-.stat-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:12px}
+.stat-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.stat-arr{color:var(--muted);opacity:.55}
 .stat-num{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.5px}
 .stat-label{font-size:13.5px;font-weight:600;margin-top:2px}
 .stat-sub{font-size:12px;color:var(--muted);margin-top:2px}
@@ -212,7 +219,7 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 .t-guest{background:var(--guest-soft);color:var(--guest)}
 .t-unk{background:var(--unk-soft);color:var(--unk)}
 
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .qbtn{display:flex;align-items:center;gap:10px;padding:14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-weight:600;font-size:14px;text-align:left;transition:transform .15s}
 .qbtn:active{transform:scale(.97)}
 .qbtn .q-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
@@ -220,7 +227,8 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 
 /* Device list items */
 .list{display:flex;flex-direction:column;gap:10px}
-.item{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;text-align:left;width:100%}
+.item{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;text-align:left;width:100%;transition:transform .15s}
+.item:active{transform:scale(.99)}
 .av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;position:relative}
 .av .sdot{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--surface);background:#94a3b8}
 .av .sdot.on{background:var(--on)}
@@ -228,12 +236,18 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 .item-main b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item-main span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge-btn{transition:transform .15s,filter .15s}
+.badge-btn:active{transform:scale(.93)}
+.badge-btn:hover{filter:brightness(.95)}
 
-/* Search & chips */
-.search{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:0 14px;height:50px}
+/* Search, sort & chips */
+.search-row{display:flex;gap:8px;align-items:center}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:0 10px 0 14px;height:50px;min-width:0}
 .search .ic{color:var(--muted)}
 .search input{flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0}
 .search input::placeholder{color:var(--muted)}
+.search-clear{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface-2);flex-shrink:0}
+.sort-select{height:50px;border-radius:16px;border:0;background:var(--surface);box-shadow:var(--shadow);padding:0 12px;font-size:13px;font-weight:600;color:var(--text);outline:none;cursor:pointer;flex-shrink:0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 14px;margin:0 -16px;padding-left:18px;padding-right:18px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;padding:8px 14px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:13.5px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px;transition:.2s}
@@ -244,7 +258,7 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 .dtable{width:100%;border-collapse:separate;border-spacing:0}
 .dtable thead{display:none}
 .dtable tbody{display:flex;flex-direction:column;gap:12px}
-.dtable tr{display:block;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px 10px;position:relative;animation:pageIn .3s ease}
+.dtable tr{display:block;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px 10px;position:relative;animation:pageIn .25s ease}
 .dtable td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-size:14px;border-top:1px dashed var(--border)}
 .dtable td::before{content:attr(data-label);color:var(--muted);font-size:12.5px;font-weight:500}
 .dtable td.c-name{border-top:0;padding:0 84px 10px 0}
@@ -255,7 +269,13 @@ main{max-width:960px;margin:0 auto;padding:8px 16px calc(var(--nav-h) + var(--sa
 .dn-txt{min-width:0}
 .dn-txt b{display:block;font-size:15.5px;font-weight:600;word-break:break-word}
 .dn-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
-code.mac{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px;background:var(--surface-2);padding:3px 8px;border-radius:8px;letter-spacing:.3px}
+button.mac-copy{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px;background:var(--surface-2);padding:4px 9px;border-radius:8px;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px;transition:background .15s;border:1px solid transparent}
+button.mac-copy:hover{border-color:var(--border)}
+button.mac-copy:active{background:var(--primary-soft);color:var(--primary)}
+.ucard .meta button.mac-copy{background:var(--surface);padding:3px 8px;font-size:12.5px}
+.mac-hint{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:7px;background:var(--surface-2);color:var(--muted);margin-top:3px}
+.mac-hint.rand{background:var(--warn-soft);color:var(--warn)}
+.mac-hint.oui{background:var(--primary-soft);color:var(--primary)}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);margin-top:4px}
 .status i{width:7px;height:7px;border-radius:50%;background:#94a3b8}
 .status.on{background:var(--on-soft);color:var(--on)}
@@ -282,7 +302,7 @@ code.mac{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:1
 }
 
 /* Unknown cards */
-.ucard{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px;animation:pageIn .3s ease;transition:opacity .3s,transform .3s}
+.ucard{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px;animation:pageIn .25s ease;transition:opacity .3s,transform .3s}
 .ucard.leaving{opacity:0;transform:translateX(40px)}
 .ucard-top{display:flex;gap:12px;align-items:flex-start}
 .ucard .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 14px;font-size:13.5px;background:var(--surface-2);padding:12px 14px;border-radius:14px}
@@ -307,8 +327,10 @@ code.mac{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:1
 .btn-sm .ic{width:18px;height:18px}
 /* Impor dari router */
 .imp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.sum-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.imp-list{display:flex;flex-direction:column;gap:8px;max-height:46dvh;overflow-y:auto;margin:0 -4px 14px;padding:2px 4px}
+.sum-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.bulk-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;background:var(--surface-2);padding:8px 12px;border-radius:12px;font-size:12.5px}
+.bulk-row span{color:var(--muted);font-weight:500;margin-right:auto}
+.imp-list{display:flex;flex-direction:column;gap:8px;max-height:44dvh;overflow-y:auto;margin:0 -4px 14px;padding:2px 4px}
 .imp-item{flex-wrap:wrap;box-shadow:none;border:1.5px solid var(--border);padding:10px 12px;gap:10px}
 .imp-item .av{width:38px;height:38px;border-radius:12px}
 .imp-item .item-main span{white-space:normal}
@@ -326,6 +348,7 @@ code.mac{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:1
 .warn-box,.note-box{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:12px}
 .warn-box{background:var(--danger-soft);color:var(--danger)}
 .note-box{background:var(--warn-soft);color:var(--text)}
+.ok-box{border-radius:12px;padding:10px 14px;font-size:13px;background:var(--on-soft);color:var(--on);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .link-inline{color:var(--primary);font-weight:600;text-decoration:underline;padding:0;font-size:inherit}
 .btn-danger-solid{background:var(--danger);color:#fff;box-shadow:0 6px 16px rgba(220,38,38,.25)}
 code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:12.5px;word-break:break-all}
@@ -338,11 +361,11 @@ code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
 .text-btn:hover{color:var(--danger)}
 
 /* Empty */
-.empty{text-align:center;padding:34px 20px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow)}
+.empty{text-align:center;padding:32px 20px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow)}
 .empty .e-ic{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;font-size:36px}
 .empty h3{font-size:17px;font-weight:600}
 .empty p{font-size:13.5px;color:var(--muted);margin:6px auto 0;max-width:340px;line-height:1.6}
-.empty .btn{margin-top:18px}
+.empty-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
 .steps{text-align:left;margin:18px auto 0;max-width:380px;display:flex;flex-direction:column;gap:10px}
 .step{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5}
 .step i{font-style:normal;width:26px;height:26px;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-weight:700;display:grid;place-items:center;flex-shrink:0;font-size:13px}
@@ -394,8 +417,16 @@ code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
 .inline-switch b{font-size:14px;font-weight:600;display:block}
 .inline-switch small{font-size:12px;color:var(--muted)}
 
+/* Quick category chooser grid */
+.cat-pick-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.cat-pick{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface-2);text-align:left;width:100%;transition:.15s}
+.cat-pick.active{border-color:var(--primary);background:var(--primary-soft)}
+.cat-pick em{font-style:normal;font-size:24px}
+.cat-pick b{display:block;font-size:15px}
+.cat-pick small{display:block;font-size:12px;color:var(--muted)}
+
 /* FAB */
-.fab{position:fixed;right:max(18px,calc(50vw - 462px));bottom:calc(var(--nav-h) + var(--safe-b) + 18px);z-index:45;height:58px;padding:0 22px 0 18px;border-radius:20px;background:var(--primary);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(30,111,217,.42);transition:transform .2s,opacity .2s}
+.fab{position:fixed;right:max(18px,calc(50vw - 462px));bottom:calc(var(--nav-h) + var(--safe-b) + 18px);z-index:45;height:56px;padding:0 22px 0 18px;border-radius:20px;background:var(--primary);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(30,111,217,.42);transition:transform .2s,opacity .2s}
 .fab:active{transform:scale(.94)}
 
 /* Bottom Nav */
@@ -410,7 +441,7 @@ code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
 /* Sheet */
 .sheet-wrap{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
 .sheet-backdrop{position:absolute;inset:0;background:rgba(6,12,28,.5);opacity:0;transition:opacity .25s;backdrop-filter:blur(2px)}
-.sheet{position:relative;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 20px calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.9,.3,1);box-shadow:var(--shadow-lg)}
+.sheet{position:relative;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 20px calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.9,.3,1);box-shadow:var(--shadow-lg)}
 .sheet-wrap.open .sheet-backdrop{opacity:1}
 .sheet-wrap.open .sheet{transform:none}
 .sheet-handle{width:42px;height:5px;border-radius:99px;background:var(--border);margin:0 auto 14px}
@@ -423,7 +454,7 @@ code.k{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surfac
 /* Toast */
 #toasts{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);z-index:300;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
 body.no-nav #toasts{bottom:calc(24px + var(--safe-b))}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:min(440px,calc(100vw - 32px));width:max-content;background:#152238;color:#fff;padding:12px 14px 12px 16px;border-radius:16px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:toastIn .3s cubic-bezier(.2,.9,.3,1.2)}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:min(440px,calc(100vw - 32px));width:max-content;background:#152238;color:#fff;padding:12px 14px 12px 16px;border-radius:16px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:toastIn .28s cubic-bezier(.2,.9,.3,1.2)}
 .toast.out{opacity:0;transform:translateY(10px);transition:.25s}
 .toast .t-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:12px}
 .toast.success .t-ic{background:#22c55e}.toast.error .t-ic{background:#ef4444}.toast.info .t-ic{background:#3b82f6}.toast.warn .t-ic{background:#f59e0b}
@@ -460,6 +491,7 @@ body.no-nav #toasts{bottom:calc(24px + var(--safe-b))}
         <label class="afield"><span class="aico" data-ic="keyFill"></span><input type="password" name="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="aeye" data-eye aria-label="Tampilkan password"><span data-ic="eye"></span></button></label>
         <label class="remember"><input type="checkbox" name="remember" id="rememberChk" checked><span class="cbox"></span>Ingat saya</label>
         <button class="btn-auth" type="submit">MASUK</button>
+        <button type="button" class="btn-auth-ghost" id="quickLocalBtn">Gunakan Tanpa Akun (Simpan di HP)</button>
         <button type="button" class="auth-link" data-view-go="forgot">Lupa Password?</button>
         <p class="auth-switch">Belum punya akun? <button type="button" data-view-go="register">Daftar</button></p>
       </form>
@@ -552,7 +584,14 @@ body.no-nav #toasts{bottom:calc(24px + var(--safe-b))}
         <div><h1>Device</h1><p id="devCount">0 perangkat terdaftar</p></div>
         <button class="btn btn-soft btn-sm" data-act="router-import"><span data-ic="download"></span>Impor Router</button>
       </div>
-      <label class="search"><span data-ic="search"></span><input id="devSearch" type="search" placeholder="Cari nama, MAC, atau IP…" autocomplete="off"></label>
+      <div class="search-row">
+        <label class="search"><span data-ic="search"></span><input id="devSearch" type="search" placeholder="Cari nama, MAC, atau IP…" autocomplete="off"><button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" hidden>×</button></label>
+        <select class="sort-select" id="devSort" aria-label="Urutkan perangkat">
+          <option value="online">Online dulu</option>
+          <option value="name">Nama A–Z</option>
+          <option value="recent">Terbaru</option>
+        </select>
+      </div>
       <div class="chips" id="devChips"></div>
       <div id="devList"></div>
     </section>
@@ -602,19 +641,19 @@ body.no-nav #toasts{bottom:calc(24px + var(--safe-b))}
 const SUPABASE_URL = "https://zlkgmaqfgsyzqzqljmlt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LXdRXJUUo5wNwXxgcWWEeQ_A91a5tEH";
 
-const APP_VERSION = "1.2.2";
+const APP_VERSION = "1.3.1";
 const HAS_SB = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 let sb = null;
 
 const DEFAULT_SETTINGS = { wifiName: "", routerIp: "192.168.1.1", homeName: "WiFi Guard Home", pwChangedAt: null };
 const CAT = {
-  keluarga: { label: "Keluarga", emoji: "👨‍👩‍👧", cls: "t-fam" },
-  tamu:     { label: "Tamu", emoji: "🧳", cls: "t-guest" },
-  unknown:  { label: "Tidak Dikenal", emoji: "❓", cls: "t-unk" }
+  keluarga: { label: "Keluarga", emoji: "👨‍👩‍👧", cls: "t-fam", desc: "Perangkat milik anggota keluarga di rumah" },
+  tamu:     { label: "Tamu", emoji: "🧳", cls: "t-guest", desc: "Teman, kerabat, atau kurir sementara" },
+  unknown:  { label: "Tidak Dikenal", emoji: "❓", cls: "t-unk", desc: "Perangkat asing yang perlu diperiksa" }
 };
 const TABS = ["dashboard", "devices", "unknown", "settings"];
-const ui = { filter: "all", query: "", tab: "dashboard" };
+const ui = { filter: "all", query: "", sort: "online", tab: "dashboard" };
 let deferredPrompt = null;
 
 /* ================= HELPERS ================= */
@@ -706,9 +745,7 @@ function ic(name, size = 22) {
   return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" ${fill ? 'fill="currentColor" stroke="none"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${I[name] || ""}</svg>`;
 }
 
-/* ================= LOGO (dibuat ulang sebagai SVG) =================
-   bleed=false → ikon kotak sudut membulat (logo, favicon, ikon "any")
-   bleed=true  → latar penuh (ikon maskable Android & apple-touch-icon) */
+/* ================= LOGO (SVG) ================= */
 function logoSVG(p = "lg", o = {}) {
   const bleed = !!o.bleed;
   const sh = "M256 188C226 210 190 218 150 212V292C150 360 196 410 256 438C316 410 362 360 362 292V212C322 218 286 210 256 188Z";
@@ -753,12 +790,10 @@ function logoSVG(p = "lg", o = {}) {
 }
 function injectStatic() {
   $$("[data-logo]").forEach((el, i) => el.innerHTML = logoSVG("lg" + i));
-  $$("[data-ic]").forEach(el => el.innerHTML = ic(el.dataset.ic, el.closest(".aico") ? 22 : 22));
+  $$("[data-ic]").forEach(el => el.innerHTML = ic(el.dataset.ic, 22));
 }
 
-/* ================= PWA: ikon, manifest, service worker ================= */
-/* Manifest & ikon PWA adalah file asli (manifest.webmanifest + PNG) agar Chrome
-   bisa memasang GuardNet sebagai aplikasi Android penuh (WebAPK), tanpa badge Chrome. */
+/* ================= PWA ================= */
 function setupPWA() {
   const l = document.createElement("link");
   l.rel = "icon"; l.type = "image/svg+xml";
@@ -839,6 +874,12 @@ const Auth = {
   user: null,
   libFailed: false,
   async init() {
+    const localSess = LS.get("gn_local_session") || SS.get("gn_local_session");
+    if (localSess && localSess.localOnly) {
+      this.mode = "local";
+      this.user = localSess;
+      return this.user;
+    }
     if (HAS_SB) {
       try {
         await loadScript(SUPABASE_CDN);
@@ -859,11 +900,12 @@ const Auth = {
         if (last && hasToken) this.user = last;
       }
     } else {
-      this.user = LS.get("gn_local_session") || SS.get("gn_local_session");
+      this.user = localSess;
     }
     return this.user;
   },
   async signIn(email, pw, remember) {
+    this.mode = HAS_SB ? "cloud" : "local";
     setRemember(remember);
     if (this.mode === "cloud") {
       if (!sb) throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet lalu muat ulang aplikasi.");
@@ -880,7 +922,15 @@ const Auth = {
     (remember ? LS : SS).set("gn_local_session", s);
     this.user = s; return s;
   },
+  signInLocalGuest() {
+    this.mode = "local";
+    const s = { id: "local-home-user", email: "Mode Lokal (HP Ini)", name: "Admin Rumah", localOnly: true };
+    LS.set("gn_local_session", s);
+    this.user = s;
+    return s;
+  },
   async signUp(name, email, pw) {
+    this.mode = HAS_SB ? "cloud" : "local";
     if (this.mode === "cloud") {
       if (!sb) throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet.");
       setRemember(true);
@@ -914,15 +964,12 @@ const Auth = {
   async signOut() {
     if (this.mode === "cloud" && sb) { try { await sb.auth.signOut(); } catch (e) {} }
     LS.del("gn_local_session"); SS.del("gn_local_session"); LS.del("gn_last_user");
+    this.mode = HAS_SB ? "cloud" : "local";
     this.user = null;
   }
 };
 
-/* ================= DATA STORE (HP + Supabase) =================
-   Data selalu disimpan di HP (localStorage). Pada mode cloud, setiap
-   perubahan dimasukkan ke antrean dan dikirim ke Supabase saat online. */
-// Kolom opsional (ditambah lewat file SQL update). Jika belum ada di database,
-// kolom tersebut otomatis tidak dikirim, sehingga sinkron tetap berjalan.
+/* ================= DATA STORE ================= */
 const OPTIONAL_COLS = { devices: ["band", "rssi", "online_seconds", "last_seen", "router_name", "blocked", "blocked_at", "first_seen"],
   settings: ["wifi_pw_changed_at"] };
 const num = v => (typeof v === "number" && isFinite(v)) ? v : null;
@@ -976,7 +1023,6 @@ const Store = {
         if (r.error) {
           const em = r.error.message || "";
           if (op.type === "upsert" && (r.error.code === "PGRST204" || (/column/i.test(em) && /(could not find|does not exist)/i.test(em)))) {
-            // Database belum punya kolom baru: kirim ulang tanpa kolom tersebut
             const m = /'([a-z_]+)' column|column "?([a-z_]+)"?/i.exec(em);
             const col = m && (m[1] || m[2]);
             const opt = OPTIONAL_COLS[op.table] || [];
@@ -1058,12 +1104,15 @@ function toast(msg, type = "info", action = null, ms) {
 let sheetOnClose = null;
 function openSheet(html, onMount, onClose) {
   const wrap = $("#sheet");
+  const alreadyOpen = !wrap.hidden;
   $("#toasts").innerHTML = "";
   $("#sheetBody").innerHTML = html;
   wrap.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add("open")));
   sheetOnClose = onClose || null;
-  if (!(history.state && history.state.sheet)) history.pushState({ sheet: true }, "", location.href);
+  if (!alreadyOpen && !(history.state && history.state.sheet)) {
+    history.pushState({ sheet: true }, "", location.href);
+  }
   onMount && onMount($("#sheetBody"));
 }
 function hideSheet() {
@@ -1077,6 +1126,8 @@ function closeSheet() {
   if (history.state && history.state.sheet) history.back(); else hideSheet();
 }
 window.addEventListener("popstate", () => { if (!$("#sheet").hidden) hideSheet(); });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+
 function confirmDialog(title, msg, okLabel = "Ya", danger = false) {
   return new Promise(resolve => {
     let done = false;
@@ -1112,7 +1163,7 @@ function progress(p, txt) {
   $(".loader").setAttribute("aria-valuenow", p);
   if (txt) $("#loaderText").textContent = txt;
 }
-function hideSplashNow() { const s = $("#splash"); s.classList.add("out"); setTimeout(() => s.hidden = true, 520); }
+function hideSplashNow() { const s = $("#splash"); s.classList.add("out"); setTimeout(() => s.hidden = true, 420); }
 
 /* ================= AUTH UI ================= */
 function showAuth(view) {
@@ -1146,6 +1197,12 @@ function wireAuth() {
   });
   $("#rememberChk").checked = (() => { try { return localStorage.getItem("gn_remember") !== "0"; } catch (e) { return true; } })();
   const lastEmail = LS.get("gn_last_email"); if (lastEmail) $("#loginForm").email.value = lastEmail;
+
+  $("#quickLocalBtn").onclick = async () => {
+    Auth.signInLocalGuest();
+    toast("Masuk dalam Mode Lokal (tersimpan di HP)", "info");
+    await afterLogin();
+  };
 
   $("#loginForm").onsubmit = async e => {
     e.preventDefault();
@@ -1216,7 +1273,7 @@ function wireAuth() {
 async function afterLogin() {
   Store.init(Auth.user.id);
   enterApp();
-  if (Store.cloud) { await Store.pull(); render(); }
+  if (Store.cloud) { Store.pull().then(ok => ok && render()); }
 }
 async function logout() {
   const ok = await confirmDialog("Keluar dari akun?", "Anda perlu masuk kembali untuk membuka GuardNet.", "Keluar", true);
@@ -1249,6 +1306,32 @@ function showTab(tab) {
 window.addEventListener("hashchange", () => { if (!$("#app").hidden) showTab(currentTab()); });
 window.addEventListener("scroll", () => $("#topbar").classList.toggle("scrolled", scrollY > 4), { passive: true });
 
+/* ================= HELPER ROUTER & SAMPLE DATA ================= */
+function openRouterPortal() {
+  const ip = Store.settings.routerIp || "192.168.1.1";
+  const url = "http://" + ip;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ip).catch(() => {});
+  }
+  window.open(url, "_blank", "noopener");
+  toast(`Membuka ${ip} (IP router disalin ke clipboard)`, "info", { label: "Salin IP", fn: () => copyText(ip, "IP Router") }, 4500);
+}
+
+function loadSampleDevices() {
+  const now = new Date().toISOString();
+  const samples = [
+    { id: uuid(), name: "Galaxy-S24-Ayah", mac: "A4:83:E7:21:9B:10", ip: "192.168.1.12", category: "keluarga", online: true, band: "5G", rssi: -54, onlineSec: 14200, notes: "HP Utama", createdAt: now, firstSeen: now, lastSeen: now },
+    { id: uuid(), name: "MacBook-Air-Kerja", mac: "F0:18:98:4C:11:2A", ip: "192.168.1.15", category: "keluarga", online: true, band: "5G", rssi: -58, onlineSec: 8600, notes: "Laptop Kerja", createdAt: now, firstSeen: now, lastSeen: now },
+    { id: uuid(), name: "Redmi-Note-Tamu", mac: "3C:28:6D:90:44:7F", ip: "192.168.1.24", category: "tamu", online: true, band: "2.4G", rssi: -68, onlineSec: 1850, notes: "Kerabat berkunjung", createdAt: now, firstSeen: now, lastSeen: now },
+    { id: uuid(), name: "android-8f29c10b", mac: "72:D4:19:AA:03:5E", ip: "192.168.1.39", category: "unknown", online: true, band: "2.4G", rssi: -77, onlineSec: 620, notes: "", createdAt: now, firstSeen: now, lastSeen: now }
+  ];
+  samples.forEach(s => {
+    if (!Store.devices.some(d => d.mac === s.mac)) Store.upsertDevice(s);
+  });
+  Store.commit();
+  toast("4 contoh perangkat ditambahkan", "success");
+}
+
 /* ================= RENDER ================= */
 function stats() {
   const d = Store.devices, act = d.filter(x => !x.blocked), c = k => act.filter(x => x.category === k).length;
@@ -1260,13 +1343,19 @@ function devIcon(d) {
   const n = (d.name + " " + (d.notes || "")).toLowerCase();
   if (/laptop|notebook|asus|lenovo|acer|dell|macbook|thinkpad|desktop|komputer|\bpc\b|imac/.test(n)) return "laptop";
   if (/\btv\b|android-tv|smart ?tv|stb|chromecast|mi ?box|indihome ?box/.test(n)) return "tv";
+  const info = d.mac ? macInfo(d.mac) : null;
+  if (info && info.typeHint === "Laptop/PC") return "laptop";
+  if (info && info.typeHint === "TV/Streaming") return "tv";
   return "phone";
 }
 function avatar(d, size = 44) {
   if (d.blocked) return `<span class="av t-blk" style="width:${size}px;height:${size}px">${ic("ban")}<span class="sdot ${d.online ? "on" : ""}"></span></span>`;
   return `<span class="av ${CAT[d.category].cls}" style="width:${size}px;height:${size}px">${ic(devIcon(d))}<span class="sdot ${d.online ? "on" : ""}"></span></span>`;
 }
-function catBadge(c) { return `<span class="badge ${CAT[c].cls}">${CAT[c].emoji} ${CAT[c].label}</span>`; }
+function catBadge(c, id = null) {
+  if (id) return `<button type="button" class="badge badge-btn ${CAT[c].cls}" data-act="quick-cat" data-id="${id}" title="Ketuk untuk ubah kategori">${CAT[c].emoji} ${CAT[c].label}</button>`;
+  return `<span class="badge ${CAT[c].cls}">${CAT[c].emoji} ${CAT[c].label}</span>`;
+}
 
 function render() {
   if (!Store.uid) return;
@@ -1282,7 +1371,7 @@ function renderDash() {
   const h = new Date().getHours();
   const salam = h < 11 ? "Selamat pagi" : h < 15 ? "Selamat siang" : h < 18 ? "Selamat sore" : "Selamat malam";
   const pct = n => s.total ? (n / s.total * 100) : 0;
-  const recent = [...Store.devices].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || "")).slice(0, 5);
+  const recent = [...Store.devices].sort((a, b) => (b.online - a.online) || (b.updatedAt || "").localeCompare(a.updatedAt || "")).slice(0, 5);
   const showInstall = installState() === "ready" && !SS.get("gn_install_dismiss");
   $("#dash").innerHTML = `
     <div class="greet">
@@ -1319,16 +1408,16 @@ function renderDash() {
       ${statCard("unknown", "t-unk", "alert", s.unknown, "Unknown Device", "Belum dikenali")}
     </div>
     <div class="quick">
-      <button class="qbtn" data-act="router-import"><span class="q-ic t-fam">${ic("download")}</span><span>Impor Router<small>${Store.lastImport ? "Update " + ago(Store.lastImport) : "Salin dari ZTE"}</small></span></button>
+      <button class="qbtn" data-act="router-import"><span class="q-ic t-fam">${ic("download")}</span><span>Impor Router<small>${Store.lastImport ? "Update " + ago(Store.lastImport) : "WLAN Status / Topology"}</small></span></button>
       <button class="qbtn" data-act="open-router"><span class="q-ic t-guest">${ic("router")}</span><span>Admin Router<small>${esc(st.routerIp)}</small></span></button>
     </div>
     ${s.total ? `
-      <div class="section-head"><h2>Aktivitas Terbaru</h2><button class="link" data-go="devices">Lihat semua ${ic("chev", 16)}</button></div>
+      <div class="section-head"><h2>Perangkat Aktif & Terbaru</h2><button class="link" data-go="devices">Lihat semua ${ic("chev", 16)}</button></div>
       <div class="list">${recent.map(d => `
         <button class="item" data-act="edit" data-id="${d.id}">
           ${avatar(d)}
           <span class="item-main"><b>${esc(d.name)}</b><span>${esc(d.ip || "IP belum diisi")} · ${esc(d.mac)}</span>${devMeta(d)}</span>
-          ${catBadge(d.category)}
+          ${d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category)}
         </button>`).join("")}
       </div>` : `
       <div class="section-head"><h2>Mulai di sini</h2></div>
@@ -1338,17 +1427,20 @@ function renderDash() {
         <p>Data perangkat diambil dari daftar klien di halaman admin router Anda.</p>
         <div class="steps">
           <div class="step"><i>1</i><span>Buka <b>Admin Router</b> (${esc(st.routerIp)}) dan masuk.</span></div>
-          <div class="step"><i>2</i><span>Buka menu <b>Topology</b>, ketuk ikon <b>2.4G</b> lalu <b>5G</b>, dan salin tabel <b>Access Devices Information</b>.</span></div>
-          <div class="step"><i>3</i><span>Ketuk <b>Impor dari Router</b> dan tempel. Semua perangkat masuk sekaligus.</span></div>
+          <div class="step"><i>2</i><span>Buka menu <b>WLAN Status</b> (atau <b>Topology</b>), lalu tekan lama &amp; pilih <b>Pilih Semua (Select All) → Salin</b>.</span></div>
+          <div class="step"><i>3</i><span>Ketuk <b>Impor dari Router</b> dan tempel — otomatis terbaca semua sekaligus.</span></div>
         </div>
-        <button class="btn btn-primary" data-act="router-import">${ic("download", 18)}Impor dari Router</button>
-        <button class="btn btn-soft" data-act="add" style="margin-left:6px">${ic("plus", 18)}Manual</button>
+        <div class="empty-btns">
+          <button class="btn btn-primary" data-act="router-import">${ic("download", 18)}Impor dari Router</button>
+          <button class="btn btn-soft" data-act="add">${ic("plus", 18)}Manual</button>
+          <button class="btn btn-ghost" data-act="sample">Isi Contoh Data</button>
+        </div>
       </div>`}
   `;
 }
 function statCard(filter, cls, icon, num, label, sub) {
   return `<button class="stat" data-act="filter" data-cat="${filter}">
-    <span class="stat-ic ${cls}">${ic(icon)}</span>
+    <div class="stat-top"><span class="stat-ic ${cls}">${ic(icon)}</span><span class="stat-arr">${ic("chev", 16)}</span></div>
     <span class="stat-num">${num}</span><span class="stat-label">${label}</span><span class="stat-sub">${sub}</span>
   </button>`;
 }
@@ -1356,6 +1448,7 @@ function statCard(filter, cls, icon, num, label, sub) {
 function renderDevList() {
   const s = stats();
   $("#devCount").textContent = `${s.total} perangkat · ${s.online} online${Store.lastImport ? " · impor " + ago(Store.lastImport) : ""}`;
+  $("#searchClear").hidden = !ui.query;
   const chips = [["all", "Semua", s.total], ["online", "🟢 Online", s.online], ["keluarga", "👨‍👩‍👧 Keluarga", s.keluarga], ["tamu", "🧳 Tamu", s.tamu], ["unknown", "❓ Tidak Dikenal", s.unknown]];
   if (s.blocked || ui.filter === "blocked") chips.push(["blocked", "🚫 Diblokir", s.blocked]);
   $("#devChips").innerHTML = chips.map(([k, l, n]) => `<button class="chip ${ui.filter === k ? "active" : ""}" data-act="chip" data-cat="${k}">${l} <em>${n}</em></button>`).join("");
@@ -1363,13 +1456,17 @@ function renderDevList() {
   const list = Store.devices
     .filter(d => ui.filter === "all" ? true : ui.filter === "online" ? d.online : ui.filter === "blocked" ? !!d.blocked : (!d.blocked && d.category === ui.filter))
     .filter(d => !q || [d.name, d.mac, d.ip, d.notes].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => a.name.localeCompare(b.name, "id", { sensitivity: "base" }));
+    .sort((a, b) => {
+      if (ui.sort === "online") return (b.online - a.online) || a.name.localeCompare(b.name, "id", { sensitivity: "base" });
+      if (ui.sort === "recent") return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+      return a.name.localeCompare(b.name, "id", { sensitivity: "base" });
+    });
   if (!s.total) {
-    $("#devList").innerHTML = `<div class="empty"><div class="e-ic t-fam">📱</div><h3>Belum ada perangkat</h3><p>Salin daftar perangkat dari halaman admin router (${esc(Store.settings.routerIp)}) lalu impor ke sini, atau tambahkan manual.</p><button class="btn btn-primary" data-act="router-import">${ic("download", 18)}Impor dari Router</button> <button class="btn btn-soft" data-act="add">${ic("plus", 18)}Manual</button></div>`;
+    $("#devList").innerHTML = `<div class="empty"><div class="e-ic t-fam">📱</div><h3>Belum ada perangkat</h3><p>Salin daftar perangkat dari halaman admin router (${esc(Store.settings.routerIp)}) lalu impor ke sini, atau tambahkan manual.</p><div class="empty-btns"><button class="btn btn-primary" data-act="router-import">${ic("download", 18)}Impor dari Router</button><button class="btn btn-soft" data-act="add">${ic("plus", 18)}Manual</button><button class="btn btn-ghost" data-act="sample">Isi Contoh</button></div></div>`;
     return;
   }
   if (!list.length) {
-    $("#devList").innerHTML = `<div class="empty"><div class="e-ic t-fam">🔍</div><h3>Tidak ditemukan</h3><p>Tidak ada perangkat yang cocok dengan pencarian atau filter ini.</p></div>`;
+    $("#devList").innerHTML = `<div class="empty"><div class="e-ic t-fam">🔍</div><h3>Tidak ditemukan</h3><p>Tidak ada perangkat yang cocok dengan pencarian atau filter ini.</p><div class="empty-btns"><button class="btn btn-soft" data-act="reset-filter">Reset Filter</button></div></div>`;
     return;
   }
   $("#devList").innerHTML = `
@@ -1378,20 +1475,46 @@ function renderDevList() {
       <tbody>${list.map(d => `
         <tr>
           <td class="c-name" data-label="Nama Device"><div class="dn">${avatar(d)}<div class="dn-txt"><b>${esc(d.name)}</b>${d.notes ? `<small>${esc(d.notes)}</small>` : ""}${devMeta(d)}<button class="status ${d.online ? "on" : ""}" data-act="toggle" data-id="${d.id}" title="Ketuk untuk ubah status"><i></i>${d.online ? "Online" : "Offline"}</button>${d.blocked ? `<button class="status blk" data-act="unblock" data-id="${d.id}" title="Ketuk untuk buka blokir">🚫 Diblokir</button>` : ""}</div></div></td>
-          <td data-label="MAC Address"><code class="mac">${esc(d.mac)}</code></td>
-          <td data-label="IP Address">${esc(d.ip || "—")}</td>
-          <td data-label="Kategori">${d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category)}</td>
+          <td data-label="MAC Address"><button type="button" class="mac-copy" data-act="copy-mac" data-mac="${esc(d.mac)}" title="Ketuk untuk salin MAC">${esc(d.mac)}${ic("copy", 13)}</button></td>
+          <td data-label="IP Address">${d.ip ? `<button type="button" class="mac-copy" data-act="copy-ip" data-ip="${esc(d.ip)}" title="Ketuk untuk salin IP">${esc(d.ip)}${ic("copy", 13)}</button>` : "—"}</td>
+          <td data-label="Kategori">${d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category, d.id)}</td>
           <td class="c-act"><button class="sbtn" data-act="edit" data-id="${d.id}" aria-label="Edit">${ic("edit", 18)}</button><button class="sbtn del" data-act="del" data-id="${d.id}" aria-label="Hapus">${ic("trash", 18)}</button></td>
         </tr>`).join("")}
       </tbody>
     </table></div>`;
 }
 
+function openQuickCat(id) {
+  const d = Store.devices.find(x => x.id === id);
+  if (!d) return;
+  openSheet(`
+    <h2 class="sheet-title">Ubah Kategori</h2>
+    <p class="sheet-desc">Pilih kategori untuk <b>${esc(d.name)}</b> (${esc(d.mac)})</p>
+    <div class="cat-pick-list">
+      ${Object.entries(CAT).map(([k, c]) => `
+        <button type="button" class="cat-pick ${d.category === k ? "active" : ""}" data-pick-cat="${k}">
+          <em>${c.emoji}</em>
+          <div><b>${c.label}</b><small>${c.desc}</small></div>
+        </button>`).join("")}
+    </div>
+    <button type="button" class="btn btn-ghost btn-block" data-act="close-sheet">Tutup</button>`, body => {
+    body.querySelectorAll("[data-pick-cat]").forEach(btn => {
+      btn.onclick = () => {
+        const next = btn.dataset.pickCat;
+        Store.upsertDevice({ ...d, category: next });
+        Store.commit();
+        closeSheet();
+        toast(`${d.name} → ${CAT[next].label}`, "success");
+      };
+    });
+  });
+}
+
 function renderUnknown() {
   const list = Store.devices.filter(d => d.category === "unknown" && !d.blocked).sort((a, b) => (b.online - a.online) || (b.createdAt || "").localeCompare(a.createdAt || ""));
   $("#unkCount").textContent = list.length ? `${list.length} perangkat perlu diperiksa` : "Perangkat yang belum dikenali";
   if (!list.length) {
-    $("#unkList").innerHTML = `<div class="empty"><div class="e-ic t-on">🎉</div><h3>Semua perangkat dikenali</h3><p>Tidak ada perangkat asing. Perangkat baru yang ditambahkan dengan kategori "Tidak Dikenal" akan muncul di sini.</p><button class="btn btn-soft" data-act="add">${ic("plus", 18)}Tambah Device</button></div>`;
+    $("#unkList").innerHTML = `<div class="empty"><div class="e-ic t-on">🎉</div><h3>Semua perangkat dikenali</h3><p>Tidak ada perangkat asing. Perangkat baru yang ditambahkan dengan kategori "Tidak Dikenal" akan muncul di sini.</p><div class="empty-btns"><button class="btn btn-soft" data-act="add">${ic("plus", 18)}Tambah Device</button></div></div>`;
     return;
   }
   $("#unkList").innerHTML = `<div class="ugrid">${list.map(d => `
@@ -1401,7 +1524,7 @@ function renderUnknown() {
           <button class="status ${d.online ? "on" : ""}" data-act="toggle" data-id="${d.id}"><i></i>${d.online ? "Online" : "Offline"}</button></div>
         <button class="sbtn" data-act="edit" data-id="${d.id}" aria-label="Edit">${ic("edit", 18)}</button>
       </div>
-      <div class="meta"><span>MAC</span><b>${esc(d.mac)}</b><span>IP</span><b>${esc(d.ip || "—")}</b>${d.routerName ? `<span>Nama router</span><b>${esc(d.routerName)}</b>` : ""}${d.band ? `<span>Band</span><b>${esc(d.band)}</b>` : ""}${d.rssi != null ? `<span>Sinyal</span><b class="${sig(d.rssi).cls}">${d.rssi} dBm · ${sig(d.rssi).label}</b>` : ""}${d.online && d.onlineSec != null ? `<span>Online</span><b>${fmtDur(d.onlineSec)}</b>` : ""}${d.lastSeen ? `<span>Terlihat</span><b>${ago(d.lastSeen)}</b>` : ""}${d.notes ? `<span>Catatan</span><b>${esc(d.notes)}</b>` : ""}</div>
+      <div class="meta"><span>MAC</span><b><button type="button" class="mac-copy" data-act="copy-mac" data-mac="${esc(d.mac)}" title="Salin MAC">${esc(d.mac)}${ic("copy", 13)}</button></b><span>IP</span><b>${d.ip ? `<button type="button" class="mac-copy" data-act="copy-ip" data-ip="${esc(d.ip)}" title="Salin IP">${esc(d.ip)}${ic("copy", 13)}</button>` : "—"}</b>${macHintBadge(d.mac) ? `<span>Deteksi</span><b>${macHintBadge(d.mac)}</b>` : ""}${d.routerName ? `<span>Nama router</span><b>${esc(d.routerName)}</b>` : ""}${d.band ? `<span>Band</span><b>${esc(d.band)}</b>` : ""}${d.rssi != null ? `<span>Sinyal</span><b class="${sig(d.rssi).cls}">${d.rssi} dBm · ${sig(d.rssi).label}</b>` : ""}${d.online && d.onlineSec != null ? `<span>Online</span><b>${fmtDur(d.onlineSec)}</b>` : ""}${d.lastSeen ? `<span>Terlihat</span><b>${ago(d.lastSeen)}</b>` : ""}${d.notes ? `<span>Catatan</span><b>${esc(d.notes)}</b>` : ""}</div>
       <div class="ubtns">
         <button class="btn btn-primary" data-act="mark" data-id="${d.id}" data-cat="keluarga">👨‍👩‍👧 Tandai Keluarga</button>
         <button class="btn btn-guest" data-act="mark" data-id="${d.id}" data-cat="tamu">🧳 Tandai Tamu</button>
@@ -1519,7 +1642,7 @@ function openDeviceForm(id) {
   const prefix = (Store.settings.routerIp || "192.168.1.1").split(".").slice(0, 3).join(".");
   openSheet(`
     <h2 class="sheet-title">${d ? "Edit Device" : "Tambah Device"}</h2>
-    <p class="sheet-desc">${d ? [d.routerName ? `Nama di router: <b>${esc(d.routerName)}</b>` : "", `Pertama terlihat: <b>${fmtDate(d.firstSeen || d.createdAt, true)}</b>`, d.lastSeen ? `Terakhir terlihat ${ago(d.lastSeen)}` : "", d.blocked ? `<b style="color:var(--danger)">🚫 Diblokir sejak ${fmtDate(d.blockedAt)}</b>` : ""].filter(Boolean).join("<br>") : `Salin data dari daftar klien di halaman admin router (${esc(Store.settings.routerIp)}).`}</p>
+    <p class="sheet-desc">${d ? [macHintBadge(d.mac), d.routerName ? `Nama di router: <b>${esc(d.routerName)}</b>` : "", `Pertama terlihat: <b>${fmtDate(d.firstSeen || d.createdAt, true)}</b>`, d.lastSeen ? `Terakhir terlihat ${ago(d.lastSeen)}` : "", d.blocked ? `<b style="color:var(--danger)">🚫 Diblokir sejak ${fmtDate(d.blockedAt)}</b>` : ""].filter(Boolean).join("<br>") : `Salin data dari daftar klien di halaman admin router (${esc(Store.settings.routerIp)}).`}</p>
     <form id="devForm" novalidate>
       <label class="fld"><span>Nama Device *</span><input name="name" maxlength="60" value="${esc(d ? d.name : "")}" placeholder="contoh: Galaxy-A36-5G" autocomplete="off"></label>
       <small class="err" data-err="name"></small>
@@ -1547,7 +1670,7 @@ function openDeviceForm(id) {
     f.ip.oninput = () => { f.ip.value = f.ip.value.replace(/[^\d.]/g, ""); };
     if (d) body.querySelector("#devDel").onclick = () => { closeSheet(); setTimeout(() => deleteDevice(d.id), 320); };
     if (d) body.querySelector("#devBlock").onclick = () => d.blocked ? openUnblockGuide(d.id) : openBlockGuide(d.id);
-    if (!d) setTimeout(() => f.name.focus(), 350);
+    if (!d) setTimeout(() => f.name.focus(), 320);
     f.onsubmit = e => {
       e.preventDefault();
       const setErr = (n, m) => { f.querySelector(`[data-err="${n}"]`).textContent = m; f[n].classList.toggle("invalid", !!m); };
@@ -1598,7 +1721,7 @@ function toggleOnline(id) {
   toast(`${d.name}: ${!d.online ? "Online" : "Offline"}`, "info");
 }
 
-/* ================= INFO PERANGKAT (band, sinyal, durasi) ================= */
+/* ================= INFO PERANGKAT ================= */
 function fmtDur(sec) {
   if (sec == null) return "";
   if (sec < 60) return sec + " detik";
@@ -1612,63 +1735,205 @@ function sig(rssi) {
   if (rssi >= -75) return { label: "Sedang", cls: "sig-mid" };
   return { label: "Lemah", cls: "sig-bad" };
 }
+/* ================= OUI LOOKUP & DETEKSI MAC ACAK ================= */
+const OUI_RAW = [
+  ["Samsung", "HP", ["00:12:47","00:15:99","00:16:32","00:17:C9","00:1A:8A","00:1D:25","00:1E:7D","00:21:19","00:23:39","00:24:54","00:26:37","08:08:C2","08:37:3D","08:D4:2B","10:1D:C0","14:49:E0","18:22:7E","1C:62:B8","20:64:32","24:4B:81","28:98:7B","2C:44:01","30:19:66","34:23:BA","38:0A:94","3C:5A:37","40:0E:85","44:4E:1A","48:44:F7","4C:BC:A5","50:01:BB","50:32:75","54:88:0E","58:C3:8B","5C:0A:5B","60:6B:BD","64:B3:10","68:48:98","6C:2F:2C","70:F9:27","74:45:CE","78:1F:DB","78:47:1D","7C:61:66","80:18:A7","84:25:DB","88:32:9B","8C:71:F8","90:18:7C","94:35:0A","98:52:B1","9C:02:98","A0:0B:BA","A8:06:00","AC:36:13","B0:72:BF","B4:07:F9","B8:5E:7B","BC:14:85","C0:BD:D1","C4:73:1E","C8:19:F7","CC:07:AB","D0:22:BE","D4:87:D8","D8:90:E8","DC:71:96","E0:99:71","E4:7C:F9","E8:50:8B","EC:1F:72","F0:25:B7","F4:09:D8","F8:04:2E","FC:A1:3E"]],
+  ["Apple", "HP/Mac", ["00:03:93","00:17:F2","00:1B:63","00:1E:C2","00:21:E9","00:23:12","00:25:00","00:26:BB","04:0C:CE","04:15:52","08:70:45","0C:3E:9F","10:40:F3","14:10:9F","18:E7:F4","1C:AB:A7","20:C9:D0","24:A0:74","28:CF:E9","2C:BE:08","30:90:AB","34:15:9E","38:C9:86","3C:07:54","40:33:1A","44:2A:60","48:60:BC","4C:8D:79","50:EA:D6","54:26:96","58:55:CA","5C:95:AE","60:03:08","64:B9:E8","68:96:7B","6C:40:08","70:56:81","74:E1:B6","78:31:C1","7C:D1:C3","80:E6:50","84:38:35","88:63:DF","8C:85:90","90:8D:6C","94:94:26","98:01:A7","9C:20:7B","A0:99:9B","A4:83:E7","A8:66:7F","AC:BC:32","B0:34:95","B4:F0:AB","B8:E8:56","BC:52:B7","C0:63:94","C4:2C:03","C8:2A:14","CC:08:E0","D0:23:DB","D4:9A:20","D8:30:62","DC:2B:2A","E0:AC:CB","E4:CE:8F","E8:80:2E","EC:35:86","F0:18:98","F4:5C:89","F8:1E:DF","FC:25:3F"]],
+  ["Xiaomi", "HP", ["04:CF:8C","0C:1D:AF","10:2A:B3","14:F6:5A","18:59:36","20:47:DA","28:6C:07","28:E3:1F","34:80:B3","34:CE:00","38:A4:ED","3C:BD:3E","4C:49:E3","50:64:2B","58:44:98","64:09:80","64:B4:73","64:CC:2E","68:DF:DD","74:23:44","74:51:BA","78:02:F8","78:11:DC","7C:1D:D9","80:AD:16","84:F3:EB","8C:BE:BE","98:FA:E3","9C:99:A0","A4:50:46","AC:C1:EE","B0:E2:35","C4:0B:CB","C4:6A:B7","D4:97:0B","E4:46:DA","EC:D0:9F","F0:B4:29","F4:8B:32","F8:A4:5F","FC:64:BA"]],
+  ["OPPO/Realme", "HP", ["08:21:EF","14:30:04","18:3A:2D","1C:77:F6","24:09:95","2C:5B:B8","38:29:5A","3C:A3:08","44:04:44","4C:18:9A","54:40:AD","5C:17:D3","60:7E:CD","6C:5C:14","74:A7:8E","7C:2A:31","88:36:5F","8C:0E:E3","94:65:2D","A0:91:69","A4:3B:FA","AC:E0:10","BC:3A:EA","C0:9F:05","C8:F2:30","D0:59:E4","DC:6D:CD","E8:BB:A8","F4:F5:24","FC:1A:11"]],
+  ["vivo", "HP", ["04:52:F3","10:F6:81","1C:5A:6B","24:41:8C","2C:A5:9C","38:E6:0A","48:5A:B6","54:92:09","60:83:34","6C:C7:EC","78:4F:43","84:9F:B5","90:67:1C","9C:D9:17","A8:9C:ED","B4:CB:57","C0:EE:FB","CC:79:CF","D8:C4:6A","E4:58:B8","F0:79:E8"]],
+  ["Huawei", "HP", ["00:18:82","00:25:9E","04:BD:70","0C:96:BF","10:47:80","18:C5:8A","20:F3:A3","28:31:52","30:D1:7E","38:F8:89","48:46:FB","54:89:98","60:DE:44","70:72:3C","80:B6:86","88:CE:FA","9C:28:EF","AC:E2:D3","BC:76:70","C8:D1:5E","D4:6A:A8","E0:24:7F","F4:C7:14"]],
+  ["Infinix/Tecno", "HP", ["08:7E:64","14:57:9F","20:54:FA","2C:76:8A","38:01:95","48:13:7E","5C:E5:0C","70:3A:51","88:44:77","9C:64:8B","B4:43:26","C8:58:C0","DC:90:88","F0:6B:CA"]],
+  ["Intel", "Laptop/PC", ["00:02:B3","00:13:02","00:15:00","00:16:EA","00:19:D1","00:1B:77","00:1E:64","00:21:6A","00:22:FA","00:24:D6","00:26:C6","04:D3:B0","08:D4:0C","0C:8B:FD","10:02:B5","14:AB:C5","18:3D:A2","1C:1B:0D","24:77:03","28:B2:BD","30:3A:64","34:02:86","3C:A9:F4","40:25:C2","44:85:00","48:51:B7","4C:34:88","50:76:AF","54:27:1E","58:91:CF","5C:51:4F","60:57:18","64:80:99","68:05:CA","6C:29:95","70:1C:E7","74:E5:0B","78:92:9C","7C:7A:91","80:86:F2","84:3A:4B","88:B1:11","8C:EC:4B","90:2E:1C","94:65:9C","98:4F:EE","9C:B6:D0","A0:88:69","A4:34:D9","A8:6D:AA","AC:7B:A1","B0:35:9F","B4:B6:76","B8:08:CF","BC:77:37","C0:B6:F9","C4:85:08","C8:5B:76","CC:2F:71","D0:50:99","D4:3B:04","D8:FC:93","DC:53:60","E0:94:67","E4:A4:71","E8:B1:FC","EC:0E:C4","F0:D5:BF","F4:06:69","F8:16:54","FC:F8:AE"]],
+  ["Realtek", "Laptop/PC", ["00:0E:2E","00:13:EF","00:17:31","00:E0:4C","08:57:00","10:FE:ED","18:D6:C7","1C:BF:CE","20:0D:B0","28:F3:66","30:B5:C2","34:E8:94","40:A5:EF","48:5D:60","50:3E:AA","54:E6:FC","60:E3:27","74:DA:38","80:1F:02","84:16:F9","90:F6:52","98:DA:C4","A0:F3:C1","B0:BE:76","C0:25:E9","C8:3A:35","D8:07:B6","E8:4E:06","EC:08:6B","F4:F2:6D"]],
+  ["ASUS", "Laptop/PC", ["00:11:D8","00:15:F2","00:1D:60","04:92:26","08:60:6E","10:BF:48","14:DD:A9","1C:87:2C","2C:56:DC","30:85:A9","38:D5:47","40:B0:76","50:46:5D","60:45:CB","70:8B:CD","74:D0:2B","88:D7:F6","9C:5C:8E","AC:22:0B","B0:6E:BF","BC:AE:C5","D8:50:E6","E0:3F:49","F4:6D:04"]],
+  ["Lenovo", "Laptop/PC", ["00:06:1B","00:12:FE","04:7D:7B","14:36:C6","20:76:93","28:D2:44","34:13:E8","40:88:05","50:3C:C4","60:D9:A0","70:72:0D","80:CF:41","8C:70:5A","98:FF:D0","A4:17:31","B4:6D:83","C8:DD:C9","D8:71:57","E8:91:20","F8:A9:D0"]],
+  ["MediaTek", "HP/Laptop", ["00:0C:43","00:17:7C","08:7A:4C","10:78:D2","18:00:2D","24:69:A5","30:5A:3A","38:2C:4A","44:33:4C","54:B8:0A","68:A3:C4","74:27:EA","80:D2:1D","90:94:E4","A0:40:A0","B0:4E:26","C4:6E:1F","D4:6E:0E","E8:94:F6","F8:D1:11"]],
+  ["TP-Link", "Repeater/IoT", ["00:1D:0F","00:23:CD","00:27:19","14:CC:20","1C:3B:F3","30:DE:4B","50:C7:BF","54:AF:97","60:32:B1","6C:5A:B0","78:44:76","84:D8:1B","98:48:27","A8:42:A1","B0:95:75","C0:06:C3","D8:47:32","E4:C3:2A","F0:A7:31"]],
+  ["Espressif", "Smart Home/IoT", ["08:3A:F2","10:52:1C","18:FE:34","24:0A:C4","24:62:AB","24:6F:28","2C:3A:E8","30:AE:A4","3C:61:05","3C:71:BF","40:F5:20","48:3F:DA","4C:11:AE","54:32:04","5C:CF:7F","60:01:94","68:C6:3A","70:03:9F","7C:9E:BD","84:0D:8E","84:CC:A8","8C:AA:B5","94:B5:55","94:B9:7E","98:CD:AC","A0:20:A6","A4:CF:12","AC:67:B2","B4:E6:2D","BC:DD:C2","C4:4F:33","C8:2B:96","CC:50:E3","D8:A0:1D","DC:4F:22","E0:98:06","E8:DB:84","EC:FA:BC","F0:08:D1","F4:CF:A2"]],
+  ["Google", "TV/Streaming", ["00:1A:11","3C:5A:B4","54:60:09","6C:AD:F8","94:EB:2C","A4:77:33","D8:6C:63","F4:F5:D8","F4:F5:E8"]],
+  ["Sony", "Konsol/TV", ["00:04:1F","00:13:15","00:19:C5","00:1D:0D","00:24:8D","28:0D:FC","70:9E:29","A8:E3:EE","BC:60:A7","F8:46:1C"]]
+];
+const OUI_MAP = new Map();
+OUI_RAW.forEach(([vendor, typeHint, prefixes]) => prefixes.forEach(p => OUI_MAP.set(p, { vendor, typeHint })));
+
+function isRandomMac(mac) {
+  const m = normMac(mac);
+  return isMac(m) && ["2", "6", "A", "E"].includes(m[1]);
+}
+function macInfo(mac) {
+  const m = normMac(mac);
+  if (!isMac(m)) return { isRandom: false, vendor: "", typeHint: "", badge: "" };
+  if (isRandomMac(m)) {
+    return { isRandom: true, vendor: "", typeHint: "HP", badge: "MAC Acak · Kemungkinan HP" };
+  }
+  const hit = OUI_MAP.get(m.slice(0, 8));
+  if (hit) {
+    return { isRandom: false, vendor: hit.vendor, typeHint: hit.typeHint, badge: `${hit.vendor} · Kemungkinan ${hit.typeHint}` };
+  }
+  return { isRandom: false, vendor: "", typeHint: "", badge: "" };
+}
+function macHintBadge(mac) {
+  const info = macInfo(mac);
+  if (!info.badge) return "";
+  return `<span class="mac-hint ${info.isRandom ? "rand" : "oui"}">${info.isRandom ? "🔀" : "🏷️"} ${esc(info.badge)}</span>`;
+}
+function defaultDeviceName(mac) {
+  const m = normMac(mac);
+  const sfx = m.slice(-5);
+  const info = macInfo(m);
+  if (info.vendor) return `${info.vendor} ${sfx}`;
+  return `Tanpa Nama ${sfx}`;
+}
+const AUTO_VENDORS = OUI_RAW.map(x => x[0].replace(/[.*+?^${}()|[\]\]/g, "\$&")).join("|");
+const isAutoName = n => new RegExp(`^(Tanpa Nama|${AUTO_VENDORS})( [0-9A-F]{2}:[0-9A-F]{2})?$`, "i").test(String(n || "").trim());
+
 function devMeta(d) {
   const parts = [];
   if (d.band) parts.push(esc(d.band));
   if (d.rssi != null) parts.push(`<span class="${sig(d.rssi).cls}">${d.rssi} dBm</span>`);
   if (d.online && d.onlineSec != null) parts.push("online " + fmtDur(d.onlineSec));
   else if (!d.online && d.lastSeen) parts.push("terlihat " + ago(d.lastSeen));
-  return parts.length ? `<small class="dev-meta">${parts.join(" · ")}</small>` : "";
+  const hint = (isAutoName(d.name) || d.category === "unknown") ? macHintBadge(d.mac) : "";
+  if (!parts.length && !hint) return "";
+  return `${parts.length ? `<small class="dev-meta">${parts.join(" · ")}</small>` : ""}${hint ? `<div>${hint}</div>` : ""}`;
 }
 
-/* ================= IMPOR DARI ROUTER =================
-   Membaca teks yang disalin dari halaman router (contoh: ZTE F672Y →
-   Topology → Access Devices Information, atau Home → WLAN Device List).
-   Pembaca fleksibel: mencari pola "MAC lalu IP", nama diambil dari sel
-   sebelumnya, lalu durasi online (…s), RSSI (…dBm) & mode 802.11. */
+/* ================= IMPOR DARI ROUTER (MULTI-FORMAT & SELECT ALL) ================= */
 const MAC_ANY = /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i;
-const HEADER_RE = /^(host ?name|name|nama|mac( address)?|ip(v[46])?( address)?|online durati|real-time|rssi|btm|rrm|802\.11 mode|access devices information|wlan device list|lan device list|more|refresh)/i;
-const notName = t => !t || MAC_ANY.test(t) || isIp(t) || /::/.test(t) || /^802\.11/i.test(t) ||
-  /^-?\d+(\.\d+)?\s*(dbm|s|bps|kbps|mbps|gbps)?$/i.test(t) || HEADER_RE.test(t);
+const CLIENT_CARD_RE = /^client[\s_-]*\d+$/i;
+const HEADER_RE = /^(host ?name|device ?name|name|nama( perangkat)?|mac( address)?|bssid|ip(v[46])?( address)?|online durati\w*|real-?time( rate)?|tx\/rx( rate)?|rssi|btm|rrm|802\.11( mode)?|band|ssid\d*|channel|authentication( type)?|encryption( type)?|access devices information|wlan associated devices|wlan device list|lan device list|wlan status|wlan basic|wlan advanced|wlan on\/off|wlan ssid status|local network|management & diagnosis|internet|status|topology|home|logout|refresh|more|apply|cancel|on|off|support(ed)?|unsupport(ed)?|enable(d)?|disable(d)?|dhcp|static|2\.4ghz|5ghz|open source notice)$/i;
+const notName = t => {
+  const s = String(t || "").trim().replace(/:$/, "");
+  return !s || MAC_ANY.test(s) || isIp(s) || /::/.test(s) || CLIENT_CARD_RE.test(s) ||
+    /^802\.11/i.test(s) || /^ssid\s*\d+$/i.test(s) || /^©|copyright|all rights reserved/i.test(s) ||
+    /^-?\d+(\.\d+)?\s*(dbm|s|m|h|d|bps|kbps|mbps|gbps|ghz|mhz)?$/i.test(s) ||
+    /^\d{1,3}:\d{2}(:\d{2})?$/.test(s) || HEADER_RE.test(s);
+};
+
+function parseDurationVal(str) {
+  const s = String(str || "").trim();
+  let m;
+  if ((m = /^(\d+)\s*s$/i.exec(s))) return +m[1];
+  if ((m = /^(?:(\d+)\s*d\s*)?(\d{1,2}):(\d{2}):(\d{2})$/i.exec(s))) {
+    return (+(m[1] || 0) * 86400) + (+m[2] * 3600) + (+m[3] * 60) + (+m[4]);
+  }
+  if ((m = /^(?:(\d+)\s*(?:h|jam)\s*)?(?:(\d+)\s*(?:m|mnt|menit)\s*)?(?:(\d+)\s*(?:s|detik))?$/i.exec(s)) && (m[1] || m[2] || m[3])) {
+    return (+(m[1] || 0) * 3600) + (+(m[2] || 0) * 60) + (+(m[3] || 0));
+  }
+  return null;
+}
+
+function parseBandVal(str) {
+  const s = String(str || "").trim().toLowerCase();
+  if (/5\s*ghz|5g|ssid\s*5/.test(s)) return "5G";
+  if (/2\.4\s*ghz|2\.4g|ssid\s*[12]/.test(s)) return "2.4G";
+  const m = /^802\.11\s*([a-z/]+)/i.exec(s);
+  if (m) {
+    const x = m[1].replace(/\//g, "");
+    if (x === "ac" || x === "a") return "5G";
+    if (/^(n|g|b|bg|bgn|ng)$/.test(x)) return "2.4G";
+  }
+  return "";
+}
+
 function tokenizeRouter(text) {
   const out = [];
-  String(text || "").replace(/ /g, " ").split(/\r?\n/).forEach(line => {
-    line.split("\t").map(c => c.trim()).filter(Boolean).forEach(c => {
-      const hasData = /([0-9a-f]{2}[:-]){5}[0-9a-f]{2}/i.test(c) || /\d+\.\d+\.\d+\.\d+/.test(c) || /\d+\s*(dbm|bps)\b/i.test(c);
-      if (/\s/.test(c) && hasData) c.split(/\s+/).forEach(x => x && out.push(x));
-      else out.push(c);
+  String(text || "").replace(/[ ​-‍﻿]/g, " ").split(/?
+/).forEach(line => {
+    line.split("	").map(c => c.trim()).filter(Boolean).forEach(c => {
+      const hasData = /([0-9a-f]{2}[:-]){5}[0-9a-f]{2}/i.test(c) || /\d+\.\d+\.\d+\.\d+/.test(c) || /-?\d+\s*(dbm|bps|kbps|mbps)/i.test(c);
+      if (/\s/.test(c) && hasData) {
+        const norm = c.replace(/(-?\d+)\s+(dbm|s|bps|kbps|mbps|gbps)/gi, "$1$2");
+        norm.split(/\s+/).forEach(x => x && out.push(x));
+      } else {
+        out.push(c);
+      }
     });
   });
   return out;
 }
+
+function mergeRec(found, rec) {
+  if (!rec || !isMac(rec.mac)) return;
+  const prev = found.get(rec.mac);
+  if (!prev) {
+    found.set(rec.mac, { ...rec });
+    return;
+  }
+  Object.keys(rec).forEach(k => {
+    if (rec[k] !== null && rec[k] !== "" && (prev[k] === null || prev[k] === "")) prev[k] = rec[k];
+  });
+}
+
 function parseRouterText(text) {
   const t = tokenizeRouter(text), found = new Map();
-  const startsRec = j => j + 1 < t.length && MAC_ANY.test(t[j]) && isIp(t[j + 1]);
+
+  // Pass 1: Parse WLAN Status card blocks ("Client-1", "Client-2", etc.)
+  const cardStarts = [];
+  for (let i = 0; i < t.length; i++) {
+    if (CLIENT_CARD_RE.test(t[i])) cardStarts.push(i);
+  }
+  for (let c = 0; c < cardStarts.length; c++) {
+    const start = cardStarts[c] + 1;
+    const end = c + 1 < cardStarts.length ? cardStarts[c + 1] : Math.min(t.length, start + 36);
+    const rec = { mac: "", ip: "", host: "", onlineSec: null, rssi: null, band: "" };
+    for (let j = start; j < end; j++) {
+      const tok = t[j];
+      if (!rec.mac && MAC_ANY.test(tok)) {
+        rec.mac = normMac(tok);
+        continue;
+      }
+      if (!rec.ip && isIp(tok) && tok !== "0.0.0.0") {
+        rec.ip = tok;
+        continue;
+      }
+      if (/^(host ?name|device ?name|nama( perangkat)?):?$/i.test(tok) && j + 1 < end && !notName(t[j + 1])) {
+        rec.host = t[j + 1].slice(0, 60);
+        continue;
+      }
+      if (rec.onlineSec == null) {
+        const dur = parseDurationVal(tok);
+        if (dur != null) { rec.onlineSec = dur; continue; }
+      }
+      if (rec.rssi == null) {
+        const rm = /^(-?\d+)\s*dbm$/i.exec(tok);
+        if (rm && +rm[1] < 0) { rec.rssi = +rm[1]; continue; }
+      }
+      if (!rec.band) {
+        const b = parseBandVal(tok);
+        if (b) { rec.band = b; continue; }
+      }
+    }
+    if (rec.mac) mergeRec(found, rec);
+  }
+
+  // Pass 2: Parse tabular rows (Topology / Home: HostName -> MAC -> IP or MAC -> IP)
+  const startsRec = j => j + 1 < t.length && MAC_ANY.test(t[j]) && isIp(t[j + 1]) && t[j + 1] !== "0.0.0.0";
   for (let i = 0; i < t.length - 1; i++) {
     if (!startsRec(i)) continue;
     const mac = normMac(t[i]);
     const host = i > 0 && !notName(t[i - 1]) ? t[i - 1].slice(0, 60) : "";
     const rec = { mac, ip: t[i + 1], host, onlineSec: null, rssi: null, band: "" };
-    for (let j = i + 2; j < Math.min(t.length, i + 14); j++) {
-      if (startsRec(j) || startsRec(j + 1)) break;
+    for (let j = i + 2; j < Math.min(t.length, i + 16); j++) {
+      if (startsRec(j) || startsRec(j + 1) || CLIENT_CARD_RE.test(t[j])) break;
       let m;
-      if (rec.onlineSec == null && (m = /^(\d+)\s*s$/i.exec(t[j]))) rec.onlineSec = +m[1];
-      else if (rec.rssi == null && (m = /^(-\d+)\s*dbm$/i.exec(t[j]))) rec.rssi = +m[1];
-      else if (!rec.band && (m = /^802\.11\s*([a-z]+)/i.exec(t[j]))) {
-        const x = m[1].toLowerCase();
-        rec.band = (x === "ac" || x === "a") ? "5G" : /^(n|g|b|bg|bgn)$/.test(x) ? "2.4G" : "";
+      if (rec.onlineSec == null) {
+        const dur = parseDurationVal(t[j]);
+        if (dur != null) { rec.onlineSec = dur; continue; }
+      }
+      if (rec.rssi == null && (m = /^(-\d+)\s*dbm$/i.exec(t[j]))) { rec.rssi = +m[1]; continue; }
+      if (!rec.band) {
+        const b = parseBandVal(t[j]);
+        if (b) { rec.band = b; continue; }
       }
     }
-    const prev = found.get(mac);
-    if (!prev) found.set(mac, rec);
-    else Object.keys(rec).forEach(k => { if (rec[k] !== null && rec[k] !== "" && (prev[k] === null || prev[k] === "")) prev[k] = rec[k]; });
+    mergeRec(found, rec);
   }
+
   return [...found.values()];
 }
 
-// Nama otomatis ("Tanpa Nama" / "Tanpa Nama AB:CD") boleh diganti nama dari router.
-// Nama yang sudah Anda ubah sendiri tidak akan pernah ditimpa.
-const isAutoName = n => /^Tanpa Nama( [0-9A-F]{2}:[0-9A-F]{2})?$/i.test(String(n || "").trim());
 const renameTo = (d, r) => (d && r.host && isAutoName(d.name)) ? r.host : null;
 let imp = null;
 function openRouterImport() {
@@ -1679,38 +1944,62 @@ function showImportPaste() {
   const n = imp.found.size;
   openSheet(`
     <h2 class="sheet-title">Impor dari Router</h2>
-    <p class="sheet-desc">Salin tabel perangkat dari halaman router, lalu tempel di sini. Semua perangkat terbaca sekaligus.</p>
+    <p class="sheet-desc">Salin seluruh halaman <b>WLAN Status</b> atau tabel <b>Topology</b> dari router, lalu tempel di sini — otomatis terbaca tanpa perlu menekan tombol lagi.</p>
     <div class="steps" style="margin:0 0 16px">
-      <div class="step"><i>1</i><span>Buka <b>Admin Router</b> → menu <b>Topology</b>.</span></div>
-      <div class="step"><i>2</i><span>Ketuk ikon <b>2.4G</b>. Tekan lama tulisan <b>HostName</b>, geser penanda sampai baris terakhir, lalu <b>Salin</b>.</span></div>
-      <div class="step"><i>3</i><span>Tempel di bawah, ketuk <b>Baca Data</b>. Ulangi untuk ikon <b>5G</b>.</span></div>
+      <div class="step"><i>1</i><span>Buka <b>Admin Router</b> → menu <b>WLAN Status</b> (memuat semua klien 2.4G &amp; 5G sekaligus) atau <b>Topology</b>.</span></div>
+      <div class="step"><i>2</i><span>Tekan lama teks di halaman router, pilih <b>Pilih Semua (Select All)</b>, lalu <b>Salin</b>.</span></div>
+      <div class="step"><i>3</i><span>Tempel di kotak di bawah — otomatis pindah ke layar pratinjau!</span></div>
     </div>
     <div class="imp-actions">
       <button type="button" class="btn btn-soft btn-sm" data-act="open-router">${ic("router", 18)}Buka Router</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="impClip">${ic("upload", 18)}Tempel dari Clipboard</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="impClip">${ic("upload", 18)}Tempel & Baca Clipboard</button>
     </div>
+    <div id="impDetect"></div>
     <label class="fld"><span>Data dari router${n ? ` · sudah terbaca ${n} perangkat` : ""}</span>
-      <textarea id="impText" placeholder="Tempel tabel di sini…" style="height:150px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea></label>
+      <textarea id="impText" placeholder="Tempel teks halaman router di sini…" style="height:140px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea></label>
     <small class="err" id="impErr"></small>
     <div class="sheet-actions">
       ${n ? `<button type="button" class="btn btn-ghost" id="impBack">Kembali (${n})</button>` : `<button type="button" class="btn btn-ghost" data-act="close-sheet">Batal</button>`}
       <button type="button" class="btn btn-primary" id="impRead">${ic("search", 18)}Baca Data</button>
     </div>`, body => {
-    const ta = body.querySelector("#impText"), err = body.querySelector("#impErr");
+    const ta = body.querySelector("#impText"), err = body.querySelector("#impErr"), det = body.querySelector("#impDetect"), readBtn = body.querySelector("#impRead");
+    const commitParsed = (recs) => {
+      recs.forEach(r => mergeRec(imp.found, r));
+      showImportPreview(recs.length);
+    };
+    const updateDetect = (autoGo = false) => {
+      const recs = parseRouterText(ta.value);
+      if (recs.length) {
+        err.textContent = "";
+        det.innerHTML = `<div class="ok-box">✓ Terdeteksi <b>${recs.length} perangkat</b> siap dipratinjau</div>`;
+        readBtn.innerHTML = `${ic("check", 18)}Pratinjau (${recs.length})`;
+        if (autoGo) commitParsed(recs);
+      } else {
+        det.innerHTML = "";
+        readBtn.innerHTML = `${ic("search", 18)}Baca Data`;
+        if (autoGo && ta.value.trim()) {
+          err.textContent = "Teks tertempel, tetapi tidak ditemukan daftar perangkat (MAC & IP). Pastikan daftar klien di router sudah muncul.";
+        }
+      }
+      return recs;
+    };
+    ta.addEventListener("paste", () => setTimeout(() => updateDetect(true), 30));
+    ta.oninput = () => updateDetect(false);
     body.querySelector("#impClip").onclick = async () => {
-      try { ta.value = await navigator.clipboard.readText(); if (!ta.value) err.textContent = "Clipboard kosong. Salin tabel di halaman router dulu."; else err.textContent = ""; }
-      catch (e) { err.textContent = "Tidak bisa membaca clipboard. Tekan lama kotak di bawah lalu pilih Tempel."; }
+      try {
+        ta.value = await navigator.clipboard.readText();
+        if (!ta.value) { err.textContent = "Clipboard kosong. Salin halaman router dulu."; return; }
+        const recs = updateDetect(false);
+        if (recs.length) commitParsed(recs);
+        else err.textContent = "Teks di clipboard tidak berisi daftar MAC dan IP.";
+      }
+      catch (e) { err.textContent = "Tidak bisa membaca clipboard otomatis. Tekan lama kotak di bawah lalu pilih Tempel."; }
     };
     const back = body.querySelector("#impBack"); if (back) back.onclick = showImportPreview;
     body.querySelector("#impRead").onclick = () => {
       const recs = parseRouterText(ta.value);
-      if (!recs.length) { err.textContent = "Tidak ada perangkat terbaca. Pastikan yang disalin adalah tabel berisi MAC dan IP."; return; }
-      recs.forEach(r => {
-        const prev = imp.found.get(r.mac);
-        if (!prev) imp.found.set(r.mac, r);
-        else Object.keys(r).forEach(k => { if (r[k] !== null && r[k] !== "") prev[k] = r[k]; });
-      });
-      showImportPreview(recs.length);
+      if (!recs.length) { err.textContent = "Tidak ada perangkat terbaca. Pastikan yang disalin adalah daftar MAC dan IP."; return; }
+      commitParsed(recs);
     };
   });
 }
@@ -1735,30 +2024,42 @@ function showImportPreview(justRead) {
       ${items.filter(x => renameTo(x.d, x.r)).length ? `<span class="badge t-guest">${items.filter(x => renameTo(x.d, x.r)).length} nama baru</span>` : ""}
       <span class="badge t-on">${items.length} online</span>
     </div>
+    ${nNew > 1 ? `<div class="bulk-row"><span>Set semua baru:</span><button type="button" class="btn btn-soft btn-sm" data-bulk-cat="keluarga">👨‍👩‍👧 Keluarga</button><button type="button" class="btn btn-ghost btn-sm" data-bulk-cat="tamu">🧳 Tamu</button></div>` : ""}
     ${blockedSeen.length ? `<div class="warn-box">🚨 <b>${blockedSeen.length} perangkat yang sudah diblokir masih terhubung:</b> ${blockedSeen.map(x => esc(x.d.name)).join(", ")}. Periksa aturan Black List di router, atau ganti password WiFi.</div>` : ""}
     ${nNew ? `<div class="note-box">🆕 <b>${nNew} perangkat belum pernah terlihat</b> (bertanda <span class="tag-new" style="margin:0">BARU</span>). Pastikan Anda mengenalinya.</div>` : ""}
     <div class="imp-list">${items.map(({ r, d }) => {
       const newName = renameTo(d, r);
-      const name = d ? d.name : (r.host || "Tanpa Nama");
+      const suggested = r.host || defaultDeviceName(r.mac);
+      const name = d ? d.name : suggested;
       const cat = d ? d.category : (imp.cats[r.mac] || "unknown");
-      const icon = devIcon({ name: name, notes: "" });
+      const icon = devIcon({ name: name, mac: r.mac, notes: "" });
+      const hint = macHintBadge(r.mac);
       const info = [r.band, r.rssi != null ? `<span class="${sig(r.rssi).cls}">${r.rssi} dBm</span>` : "", r.onlineSec != null ? "online " + fmtDur(r.onlineSec) : ""].filter(Boolean).join(" · ");
       return `<div class="item imp-item">
         <span class="av ${CAT[cat].cls}">${ic(icon, 20)}</span>
-        <span class="item-main"><b>${esc(newName || name)}${!d ? `<span class="tag-new">BARU</span>` : ""}${d && d.blocked ? `<span class="tag-new">DIBLOKIR</span>` : ""}</b>${newName ? `<span class="rename-note">sebelumnya: ${esc(name)}</span>` : ""}<span>${esc(r.mac)} · ${esc(r.ip)}</span>${info ? `<span>${info}</span>` : ""}</span>
+        <span class="item-main"><b>${esc(newName || name)}${!d ? `<span class="tag-new">BARU</span>` : ""}${d && d.blocked ? `<span class="tag-new">DIBLOKIR</span>` : ""}</b>${newName ? `<span class="rename-note">sebelumnya: ${esc(name)}</span>` : ""}<span>${esc(r.mac)}${r.ip ? ` · ${esc(r.ip)}` : ""}</span>${hint ? `<div>${hint}</div>` : ""}${info ? `<span>${info}</span>` : ""}</span>
         <span class="imp-right">${d ? (d.blocked ? `<span class="badge t-blk">🚫 Diblokir</span>` : catBadge(d.category)) : `<select class="mini-select" data-mac="${r.mac}" aria-label="Kategori ${esc(name)}">
           ${Object.entries(CAT).map(([k, c]) => `<option value="${k}" ${cat === k ? "selected" : ""}>${c.emoji} ${c.label}</option>`).join("")}</select>`}</span>
       </div>`;
     }).join("")}</div>
-    ${offline.length ? `<div class="inline-switch"><div><b>Tandai ${offline.length} perangkat lain Offline</b><small>Perangkat terdaftar yang tidak ada di tabel ini</small></div>
+    ${offline.length ? `<div class="inline-switch"><div><b>Tandai ${offline.length} perangkat lain Offline</b><small>Perangkat terdaftar yang tidak ada di daftar ini</small></div>
       <label class="switch"><input type="checkbox" id="impOff" ${imp.markOffline ? "checked" : ""} aria-label="Tandai offline"><span></span></label></div>` : ""}
     <div class="sheet-actions">
-      <button type="button" class="btn btn-ghost" id="impMore">${ic("plus", 18)}Tabel Lain</button>
+      <button type="button" class="btn btn-ghost" id="impMore">${ic("plus", 18)}Tambah Lagi</button>
       <button type="button" class="btn btn-primary" id="impSave">${ic("check", 18)}Simpan (${items.length})</button>
     </div>`, body => {
     body.querySelectorAll("select[data-mac]").forEach(sel => sel.onchange = () => {
       imp.cats[sel.dataset.mac] = sel.value;
       sel.closest(".imp-item").querySelector(".av").className = "av " + CAT[sel.value].cls;
+    });
+    body.querySelectorAll("[data-bulk-cat]").forEach(btn => btn.onclick = () => {
+      const c = btn.dataset.bulkCat;
+      body.querySelectorAll("select[data-mac]").forEach(sel => {
+        sel.value = c;
+        imp.cats[sel.dataset.mac] = c;
+        sel.closest(".imp-item").querySelector(".av").className = "av " + CAT[c].cls;
+      });
+      toast(`Semua perangkat baru ditandai ${CAT[c].label}`, "info");
     });
     const off = body.querySelector("#impOff"); if (off) off.onchange = () => imp.markOffline = off.checked;
     body.querySelector("#impMore").onclick = showImportPaste;
@@ -1770,7 +2071,8 @@ function applyImport() {
   const now = new Date().toISOString();
   let nNew = 0, nUpd = 0, nOff = 0, nRen = 0;
   items.forEach(({ r, d }) => {
-    const upd = { ip: r.ip, online: true, lastSeen: now };
+    const upd = { online: true, lastSeen: now };
+    if (r.ip) upd.ip = r.ip;
     if (r.band) upd.band = r.band;
     if (r.rssi != null) upd.rssi = r.rssi;
     if (r.onlineSec != null) upd.onlineSec = r.onlineSec;
@@ -1781,7 +2083,7 @@ function applyImport() {
       Store.upsertDevice({ ...d, ...upd }); nUpd++;
     }
     else {
-      Store.upsertDevice({ id: uuid(), name: r.host || "Tanpa Nama " + r.mac.slice(-5), mac: r.mac,
+      Store.upsertDevice({ id: uuid(), name: r.host || defaultDeviceName(r.mac), mac: r.mac, ip: r.ip || "",
         category: imp.cats[r.mac] || "unknown", notes: "", createdAt: now, firstSeen: now, ...upd });
       nNew++;
     }
@@ -1814,9 +2116,6 @@ async function copyText(t, label) {
     ta.remove();
   }
 }
-// Nama aturan di router ZTE: maksimal 10 karakter & harus unik.
-// Format: 8 karakter dari nama + "24" (SSID1) atau "5G" (SSID5).
-// Perangkat "Tanpa Nama" memakai "TN" + 4 digit akhir MAC, mis. TN77D124.
 const ruleName = (d, sfx = "") => {
   const base = isAutoName(d.name) || !String(d.name || "").replace(/[^A-Za-z0-9]/g, "")
     ? "TN" + d.mac.replace(/:/g, "").slice(-4)
@@ -2001,13 +2300,18 @@ document.addEventListener("click", async e => {
     case "del": deleteDevice(id); break;
     case "toggle": toggleOnline(id); break;
     case "mark": markDevice(id, a.dataset.cat); break;
+    case "quick-cat": openQuickCat(id); break;
+    case "copy-mac": e.stopPropagation(); copyText(a.dataset.mac, "MAC disalin"); break;
+    case "copy-ip": e.stopPropagation(); copyText(a.dataset.ip, "IP disalin"); break;
     case "chip": ui.filter = a.dataset.cat; renderDevList(); break;
+    case "reset-filter": ui.filter = "all"; ui.query = ""; $("#devSearch").value = ""; renderDevList(); break;
     case "filter": ui.filter = a.dataset.cat; ui.query = ""; $("#devSearch").value = ""; renderDevList(); go("devices"); break;
     case "close-sheet": closeSheet(); break;
     case "theme": applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); break;
     case "install": doInstall(); break;
     case "dismiss-install": SS.set("gn_install_dismiss", 1); renderDash(); break;
-    case "open-router": window.open("http://" + Store.settings.routerIp, "_blank", "noopener"); break;
+    case "open-router": openRouterPortal(); break;
+    case "sample": loadSampleDevices(); break;
     case "export": exportData(); break;
     case "router-import": openRouterImport(); break;
     case "block": openBlockGuide(id); break;
@@ -2016,7 +2320,7 @@ document.addEventListener("click", async e => {
     case "import": $("#importFile").click(); break;
     case "logout": logout(); break;
     case "sync":
-      if (Auth.mode !== "cloud") { toast("Mode lokal: isi SUPABASE_URL & SUPABASE_ANON_KEY untuk sinkron ke cloud", "info", null, 5000); break; }
+      if (Auth.mode !== "cloud") { toast("Mode lokal: data tersimpan di HP ini", "info", null, 4000); break; }
       if (!sb) { toast("Tidak dapat terhubung ke Supabase. Muat ulang saat online.", "warn"); break; }
       if (!navigator.onLine) { toast("Sedang offline. Perubahan akan dikirim saat online.", "warn"); break; }
       if (await Store.pull()) { render(); toast("Data tersinkron", "success"); }
@@ -2025,6 +2329,8 @@ document.addEventListener("click", async e => {
   }
 });
 $("#devSearch").addEventListener("input", e => { ui.query = e.target.value; renderDevList(); });
+$("#searchClear").addEventListener("click", () => { ui.query = ""; $("#devSearch").value = ""; renderDevList(); $("#devSearch").focus(); });
+$("#devSort").addEventListener("change", e => { ui.sort = e.target.value; renderDevList(); });
 window.addEventListener("online", () => { updateSyncUI(); if (Store.uid) Store.pull().then(ok => ok && render()); });
 window.addEventListener("offline", () => { updateSyncUI(); if (Store.uid) toast("Offline — perubahan disimpan di HP", "warn"); });
 let lastPull = 0;
@@ -2046,26 +2352,27 @@ async function boot() {
   registerSW();
 
   const recovery = /type=recovery/.test(location.hash);
-  const minDelay = wait(2600);
-  setTimeout(() => progress(18, "Memuat aplikasi…"), 60);
-  setTimeout(() => progress(42), 700);
+  setTimeout(() => progress(30, "Memuat aplikasi…"), 40);
 
   await Auth.init();
-  progress(64, "Memeriksa sesi…");
+  progress(75, "Memeriksa sesi…");
 
+  const minDelay = wait(Auth.user ? 550 : 950);
   if (Auth.user && !recovery) {
     Store.init(Auth.user.id);
-    await wait(500);
-    progress(84, "Menyiapkan data…");
-    try { await Promise.race([Store.pull(), wait(4000)]); } catch (e) {}
+    progress(100, "Siap");
+    await minDelay;
+    enterApp();
+    hideSplashNow();
+    if (Store.cloud) Store.pull().then(ok => ok && render()).catch(() => {});
+    return;
   }
-  await minDelay;
+
   progress(100, "Siap");
-  await wait(450);
+  await minDelay;
 
   if ($("#auth").hidden || !$("[data-view='newpass']").classList.contains("active")) {
     if (recovery) showAuth("newpass");
-    else if (Auth.user) enterApp();
     else showAuth("login");
   }
   hideSplashNow();
